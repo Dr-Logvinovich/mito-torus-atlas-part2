@@ -9,7 +9,7 @@
 [![Free Parameters](https://img.shields.io/badge/Free%20Parameters-p%20%3D%200-6a3d9a.svg)](#mathematical--engineering-invariants)
 [![Self-Tests](https://img.shields.io/badge/Startup%20Self--Tests-218%2F218%20PASSED-157347.svg)](#track-h0-extension-mandatory-218218-startup-gate)
 [![Runtime](https://img.shields.io/badge/End--to--End%20Runtime-328.21%20s-475569.svg)](#quickstart-independent-audit-checklist--cli-reference)
-[![Figures](https://img.shields.io/badge/Publication%20Figures-22%20%C3%97%20300%20DPI%20(8%20New)-0e7490.svg)](#track-by-track-empirical-atlas-h14h19)
+[![Figures](https://img.shields.io/badge/Publication%20Figures-22%20%C3%97%20300%20DPI%20%288%20New%29-0e7490.svg)](#track-by-track-empirical-atlas-h14h19)
 [![Companion Part I](https://img.shields.io/badge/Companion%20Part%20I-v1.7.2%20(H0--H13)-475569.svg)](https://github.com/Dr-Logvinovich/mito-torus-atlas)
 
 **Authors:**
@@ -151,7 +151,7 @@ Auditing all 6 major intracellular pathogen families in `0%`-neutrophil pure hum
 
 ### Track H17: Whole-Cell 16-Organelle Interactome, 12,375-Gene Discovery & Codon-Filter Falsification
 * **$16\times 16$ Organelle Interactome & 4 Cell-Death Axes (`9` pure cohorts, `25` contrasts):** Nuclear OXPHOS couples most tightly with **Mitoribosome+TOM/TIM (`+0.972`, $q = 1.0\times 10^{-14}$)**, **Nucleus DNA & Pol II (`+0.932`, $q = 1.0\times 10^{-10}$)**, **26S Proteasome (`+0.798`)**, **Cytoskeleton & Mito Rails (`+0.745`)**, and **Spliceosome (`+0.723`)**. Pyroptosis (`D2`, Rux `-0.316`) and Necroptosis (`D3`, Rux `-0.619`) are JAK-driven, while Ferroptosis (`D4`) tracks mitochondrial polarity.
-* **Four Unbiased Genome-Wide Scans (`12,375` genes):** Scan A uncovers `4,307` co-collapsing genes led by **`UROD` (`+0.966`)**, `RNF181`, `RNF5`, `STOML2`, `PSMB6`, `CDK5`, and `PSMC5`; Scan B isolates complete lytic-vs-herpes antipode markers (`FOXM1`, `GNPDA1`, `FASN`, $r_{\text{rb}} = -1.000, q = 0.0219$); Scan C proves baseline-only filters silently drop zero-baseline inducible genes (`ACOD1` rank `None`); Scan D partitions `619` downregulated + `1,154` upregulated JAK-independent hijack genes from `154` JAK-reversed ISGs (`OASL`, `IFIT1`, `CMPK2`, `MX1`).
+* **Four Unbiased Genome-Wide Scans (`12,375` genes):** Scan A uncovers `4,307` co-collapsing genes led by **`UROD` (`+0.966`)** and (excluding canonical Complex I subunit `NDUFA8` `+0.964`, formally filtered in Track H18) `RNF181`, `RNF5`, `STOML2`, `PSMB6`, `CDK5`, and `PSMC5`; Scan B isolates complete lytic-vs-herpes antipode markers (`FOXM1`, `GNPDA1`, `FASN`, $r_{\text{rb}} = -1.000, q = 0.0219$); Scan C proves baseline-only filters silently drop zero-baseline inducible genes (`ACOD1` rank `None`); Scan D partitions `619` downregulated + `1,154` upregulated JAK-independent hijack genes from `154` JAK-reversed ISGs (`OASL`, `IFIT1`, `CMPK2`, `MX1`).
 * **Proposition 1 (Organelle Codon-Filter Falsification):** Across 15 nuclear-encoded organelles, RefSeq CDS `W3%`, `Leu-UUA%`, and `CpG O/E` fail to predict viral collapse across all pathogen classes (`W3%` vs. `RNA_Resp` $\rho_S = +0.054, p = 0.850$; `CpG O/E` $p = 0.216$; `HSV-1` $p = 0.585$; `EBV` $p = 0.443$).
 
 ![Track H17 — Whole-Cell 16-Organelle Interactome and Unbiased Genome Discovery](results_human_mito_atlas/figures/fig_H19_whole_cell_16organelle_interactome.png)
