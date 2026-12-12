@@ -2,6 +2,9 @@
 
 ### Pan-Pathogen Bioenergetics, Whole-Cell 16-Organelle Interactome, 5-Layer Cellular Torus Descent, Virocell Autonomy, and Virus-Free Causal Validation
 
+[![Live 3D Studio](https://img.shields.io/badge/Live%203D%20Studio-Launch%20Interactive%20App-06b6d4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dr-logvinovich.github.io/mito-torus-atlas-part2/HUMAN_MITO_ATLAS.html)
+[![Browser Self-Tests](https://img.shields.io/badge/Browser%20Self--Tests-17%2F17%20PASS-10b981?style=for-the-badge)](https://dr-logvinovich.github.io/mito-torus-atlas-part2/HUMAN_MITO_ATLAS.html)
+
 [![Version](https://img.shields.io/badge/Release-v2.0.4-18447a.svg)](https://github.com/Dr-Logvinovich/mito-torus-atlas-part2)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero-RNG](https://img.shields.io/badge/Zero--RNG-AST%20Verified-157347.svg)](#mathematical--engineering-invariants)
@@ -16,7 +19,43 @@
 - **Victor Logvinovich** — Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics), Kobrin, Belarus. `lomakez@icloud.com` · [ORCID: 0009-0007-2040-6955](https://orcid.org/0009-0007-2040-6955)
 - **Jean-Claude Perez** — PhD in Mathematics and Computer Science, Retired IBM AI European Research Centre, Montpellier; Luc Montagnier Foundation. `jeanclaudeperez2@gmail.com` · [ORCID: 0000-0001-6446-2042](https://orcid.org/0000-0001-6446-2042)
 
-**Quick Links:** [Preprint PDF (24 pp.)](human_mitochondrial_torus_atlas_part2_manuscript.pdf) · [LaTeX Source](human_mitochondrial_torus_atlas_part2_manuscript.tex) · [Full Automated Audit Report](results_human_mito_atlas/HUMAN_MITO_ATLAS_REPORT.md) · [Machine-Readable Results JSON](results_human_mito_atlas/human_mito_atlas_v1_results.json) · [Sealed SHA-256 Receipt](results_human_mito_atlas/human_mito_atlas_receipt.json) · [Verification Engine (`human_mito_atlas_v204.py`)](human_mito_atlas_v204.py) · [Companion Part I Repo](https://github.com/Dr-Logvinovich/mito-torus-atlas)
+**Quick Links:** [**🚀 Launch Live 3D Studio (GitHub Pages)**](https://dr-logvinovich.github.io/mito-torus-atlas-part2/HUMAN_MITO_ATLAS.html) · [Preprint PDF (24 pp.)](human_mitochondrial_torus_atlas_part2_manuscript.pdf) · [LaTeX Source](human_mitochondrial_torus_atlas_part2_manuscript.tex) · [Full Automated Audit Report](results_human_mito_atlas/HUMAN_MITO_ATLAS_REPORT.md) · [Machine-Readable Results JSON](results_human_mito_atlas/human_mito_atlas_v1_results.json) · [Sealed SHA-256 Receipt](results_human_mito_atlas/human_mito_atlas_receipt.json) · [Verification Engine (`human_mito_atlas_v204.py`)](human_mito_atlas_v204.py) · [Companion Part I Repo](https://github.com/Dr-Logvinovich/mito-torus-atlas)
+
+---
+
+## Interactive 3D Verification Studio (`HUMAN_MITO_ATLAS.html`)
+
+Explore every track, dataset, mathematical invariant, and falsification firewall of Part II directly in your browser—**zero installation, zero external CDN dependencies, 100% Zero-RNG, bilingual (`EN ↔ RU`), and cryptographically synced to `human_mito_atlas_v1_results.json`**:
+
+<p align="center">
+  <a href="https://dr-logvinovich.github.io/mito-torus-atlas-part2/HUMAN_MITO_ATLAS.html">
+    <img src="data_human_mito/scren_mito.png" alt="Human Mitochondrial Torus Atlas — Part II Interactive 3D Studio (v2.0.4)" width="100%">
+  </a>
+  <br>
+  <strong>👉 <a href="https://dr-logvinovich.github.io/mito-torus-atlas-part2/HUMAN_MITO_ATLAS.html">Open Live Interactive 3D Studio on GitHub Pages (HUMAN_MITO_ATLAS.html) ↗</a></strong>
+  <br>
+  <sub>Standalone offline-ready single-file HTML5/Canvas engine · <code>224/224</code> Python + <code>17/17</code> Live Browser Self-Tests PASS · 0 <code>Math.random()</code> calls</sub>
+</p>
+
+### Full Studio Capabilities (7 Interactive Scientific Modules + Built-in Production Suite)
+
+| Module / Tab | Interactive Views & Controls | Live Zero-RNG Verification & Scientific Scope |
+| :--- | :--- | :--- |
+| **1. 5-Layer Torus (`ℤ/5ℤ`)** | **8 Dedicated Modes:** `3D TORUS` (volumetric Z-relief, drag/zoom, braided `chrM` helix, golden `L5→L1` ATP return arch, click-to-filter rings), `🏛️ FLOORS` (5-floor cross-section mapping all `16/16` organelles), `🔋 FUEL` (canonical Lehninger `32 vs. 2 ATP/Glc` + audited GEO `log2FC` across 6 regimes), `🧲 Q-GATE/RET` (Floor 4 cofactors × Complex II/III spin-gate & `QH₂/Q` RET model with 4-layer strict scope firewall), `▶ COLLAPSE` (live domino timelapse for `SARS-CoV-2`, `HSV-1`, `EBV` + **Inject Ruxolitinib** button), `⚡ CIRCUIT` (5-floor valve schematic: `UROD`, `STOML2/TIM`, decoy `PARP9–14/CD38`, `chrM`), `⚔ DUEL` (synchronized split-screen 3D comparison of two worlds), and `PROFILE` (7-profile 2D overlay) | Real-time 5-floor equalizer HUD, exact cyclic descent $\sum D_{k\to k+1} \equiv 0$ (`< 1e-14`), maximal internal rupture highlight ($k \le 4$), strict `Series16 chrM = null` firewall, and floor-filterable **12 Host-Directed Antiviral Chokepoints** table (`L1–L5`). |
+| **2. Virus-Free Causal (`H19`)** | **4 Modes:** `RADAR` (normalized 10-axis / 9-axis polar overlay), `9×6 HEATMAP`, `5-LAYER (8B)` torus comparison, `RETROGRADE (8D)` (`chrM`, `NucOX`, `ALAS1`, `ATF4` grouped bars with 9/9 unique labels) + instant **Leave-`P08`-Out (`9-AX`)** toggle | Recomputes IFN-free `cos_10ax`, `cos_9ax (-P08)`, and exact two-sided binomial sign-agreement $p$-values **live in JS** across all `54/54` cells (`MitoBloCK6 +0.60`, `GSTZ1-KO +0.86, 9/10, p=0.0215` vs. falsified `IMT1` & `siCAD`). |
+| **3. Heme & PARP Test (`H18`)** | **4 Modes:** `PARP vs HEME` scatter with 100% JAK-reversed diagonal, `🔄 HEME LOOP` (animated Mito Matrix ↔ Cytosol 8-enzyme loop `ALAS1→FECH` feeding `ETC II·III·IV + [Fe–S] / STOML2` across 5 modes), `15 BARS`, and `11 AXES` heatmap | Inspects all 8 heme enzymes + 7 cofactor/cable hubs with Check 222 flags (`RNF5 n/a 0-base`, `ATG4B up +S16`) alongside Top-12 Switches (`#1 STOML2`, `#2 UROD`) and Inducible-Safe Bacteria vs. Virus (`#2 ACOD1`) tables. |
+| **4. Blood Firewall (`H14`)** | **4 Modes:** `M9 vs chrM-13` scatter, `🩸 BLOOD ILLUSION` (animated 2-cell vascular deconvolution simulator with `55%–94%` neutrophil share slider & live bulk `chrM-13` vs. `NucOX` meters), `PHASE PLANE`, and `8 MODULES` cascade | Live JS Spearman $\rho_S(M9, \texttt{chrM-13}) = -0.800$ across 11 clinical blood cohorts vs. `0%`-bias pure cells (`36` contrasts, `19` GEO cohorts) + relative `7/7` Warburg switch audit. |
+| **5. 12-Stage & 6-Way (`H15–H16`)** | **3 Modes:** `12 STAGES + CTRLS` (pathogen bars + thin gold Ruxolitinib $\Delta$ overlay), `6-WAY HEATMAP`, `15-VIRUS WOBBLE` (`W3%` vs. rare `Leu-UUA%`) | Pinpoints `13:0` pure-cell choke at Stages 10–12 (`Mitoribosome`, `TOM/TIM`, `NucOX`), displays Table 3 + gatekeepers (`SLFN5`, `SLFN11`, `ACOD1`), and inside-`chrM` null controls (`ND6`, `PolyA`). |
+| **6. 16-Organelle Map (`H17`)** | **3 Modes:** `16-ORG COUPLING` ($\rho_S$ with Nuclear OXPHOS), `20×6 HEATMAP` (16 organelles + 4 regulated cell-death axes), `CODON-FILTER NULL` scatter | Interactive Table 4 (`n = 22`, IFN-$\beta$ excised) + live JS proof of Proposition 1 falsifying the Organelle Codon-Filter Theory ($\rho_S = +0.125, p = 0.657$). |
+| **7. Autonomy & SHA-256** | 25-genome 4-axis spectrum (`CpG O/E` vs. Klein $V_4$ `PR2-ok%`, scaled by $\log_{10}\text{Length}$) with 6-class filter & 5-pillar hardware tooltips (`ATP · Rib · tRNA · aaRS · Pol`) | Live JS Mann-Whitney double bifurcation ($r_{\text{rb}} = +1.000 / +0.963$), Table 10 Master Firewall Ledger, one-click **JSON Export**, **Copy Offline CLI**, and click-to-copy **FIPS 180-4 SHA-256 digests**. |
+
+#### Built-In Verification, Cinema & Export Toolkit
+- **🛡️ Live `17/17` Browser Self-Test Auditor (`SELF-TEST 17/17 PASS`):** Runs automatically on page boot and opens a full proof modal verifying exact `32/2 = 16×` stoichiometry, cyclic $\sum D \equiv 0$, live Spearman/Mann-Whitney/54-cell cosine recomputation, Check 222/224 firewalls, `Series16 chrM = null` isolation, `Strict Mode` Q-Gate bounds, zero `Math.random()` calls, and valid 64-hex SHA-256 formatting.
+- **🎬 Automated `▶ 11-ACT DEMO`:** One-click 60-second guided walkthrough across all major discoveries with synchronized bilingual captions (`EN` / `RU`).
+- **🎥 Native Canvas Video Recorder (`⏺ REC`) & Stamped Snapshot (`📸 PNG`):** Record 30 fps VP9 `.webm` videos directly from the 3D canvas or export publication-ready `.png` snapshots stamped with the version, self-test badge, and SHA-256 digest.
+- **🌐 Instant Bilingual Toggle (`EN ↔ RU`) & Keyboard Hotkeys:** Press `1–7` to switch tabs, `D` for the 11-Act Demo, `L` to toggle English/Russian, `P` for stamped PNG export, and `R` to reset the 3D camera.
+
+---
 
 > [!IMPORTANT]
 > **Five High-Impact Mechanistic & Causal Findings Across 23 Independent Human Wet-Lab RNA-Seq Cohorts (All Zero-RNG, $p = 0$):**
@@ -30,11 +69,12 @@
 
 ## Table of Contents
 
-1. [From the Isolated `chrM` Ring (Part I) to the Intact Human Cell (Part II)](#from-the-isolated-chrm-ring-part-i-to-the-intact-human-cell-part-ii)
-2. [System Architecture & 6-Track Part II Causal Map (`H14–H19`)](#system-architecture--6-track-part-ii-causal-map-h14h19)
-3. [Mathematical & Engineering Invariants](#mathematical--engineering-invariants)
-4. [Executive Summary of Part II Audit Tracks (`H0 & H14–H19`)](#executive-summary-of-part-ii-audit-tracks-h0--h14h19)
-5. [Track-by-Track Empirical Atlas (`H14–H19`)](#track-by-track-empirical-atlas-h14h19)
+1. [Interactive 3D Verification Studio (`HUMAN_MITO_ATLAS.html`)](#interactive-3d-verification-studio-human_mito_atlashtml)
+2. [From the Isolated `chrM` Ring (Part I) to the Intact Human Cell (Part II)](#from-the-isolated-chrm-ring-part-i-to-the-intact-human-cell-part-ii)
+3. [System Architecture & 6-Track Part II Causal Map (`H14–H19`)](#system-architecture--6-track-part-ii-causal-map-h14h19)
+4. [Mathematical & Engineering Invariants](#mathematical--engineering-invariants)
+5. [Executive Summary of Part II Audit Tracks (`H0 & H14–H19`)](#executive-summary-of-part-ii-audit-tracks-h0--h14h19)
+6. [Track-by-Track Empirical Atlas (`H14–H19`)](#track-by-track-empirical-atlas-h14h19)
    - [Track H0 Extension: Mandatory 224/224 Startup Gate](#track-h0-extension-mandatory-224224-startup-gate)
    - [Track H14: Viral vs. Bacterial Bioenergetic Cascade & Neutrophil Confounder Firewall](#track-h14-viral-vs-bacterial-bioenergetic-cascade--neutrophil-confounder-firewall)
    - [Track H15: 12-Stage Mitochondrial Assembly-Line Forensics & Codon-Wobble Collision](#track-h15-12-stage-mitochondrial-assembly-line-forensics--codon-wobble-collision)
@@ -42,12 +82,12 @@
    - [Track H17: Whole-Cell 16-Organelle Interactome, 12,304-Gene Discovery & Codon-Filter Falsification](#track-h17-whole-cell-16-organelle-interactome-12304-gene-discovery--codon-filter-falsification)
    - [Track H18: Power-Switches, Closed 5-Layer Cellular Torus (`Z/5Z`), Antivirals & 4-Axis Virocell Autonomy](#track-h18-power-switches-closed-5-layer-cellular-torus-z5z-antivirals--4-axis-virocell-autonomy)
    - [Track H19: Virus-Free Causal Perturbation & Phenocopy Validation](#track-h19-virus-free-causal-perturbation--phenocopy-validation)
-6. [Master Anti-Overclaim & Causal Firewall Ledger (Part II)](#master-anti-overclaim--causal-firewall-ledger-part-ii)
-7. [Repository Layout](#repository-layout)
-8. [Quickstart, Independent Audit Checklist & CLI Reference](#quickstart-independent-audit-checklist--cli-reference)
-9. [Cryptographic Provenance (All 25 SHA-256 Digests)](#cryptographic-provenance-all-25-sha-256-digests)
-10. [Related Repositories in the Klein V4 Ecosystem](#related-repositories-in-the-klein-v4-ecosystem)
-11. [Data Sources, License & Citation](#data-sources-license--citation)
+7. [Master Anti-Overclaim & Causal Firewall Ledger (Part II)](#master-anti-overclaim--causal-firewall-ledger-part-ii)
+8. [Repository Layout](#repository-layout)
+9. [Quickstart, Independent Audit Checklist & CLI Reference](#quickstart-independent-audit-checklist--cli-reference)
+10. [Cryptographic Provenance (All 25 SHA-256 Digests)](#cryptographic-provenance-all-25-sha-256-digests)
+11. [Related Repositories in the Klein V4 Ecosystem](#related-repositories-in-the-klein-v4-ecosystem)
+12. [Data Sources, License & Citation](#data-sources-license--citation)
 
 ---
 
@@ -77,7 +117,7 @@ flowchart TD
     H16 --> H17["Track H17: Whole-Cell 16-Organelle Interactome<br/>16x16 Matrix (n=22, IFNB Excised) + 4 Death Axes + 12,304 Genes<br/>Organelle Codon-Filter Theory Falsified (p>=0.173)"]
     H17 --> H18["Track H18: Power-Switches, 5-Layer Torus & Autonomy<br/>15,616 Inducible-Safe Genes (STOML2 #1, UROD #2, ACOD1 #2)<br/>PARP-Only Falsified · Z/5Z Accounting · 4-Axis Virocell"]
     H18 --> H19["Track H19: Virus-Free Causal Perturbation Validation<br/>4 Uninfected Human GEO Cohorts (9 Drug/KO Contrasts)<br/>MitoBloCK6 (+0.60..+0.62) & Succinylacetone (9-ax +0.86) vs IMT1 Falsified"]
-    P1 --> SEAL["Cryptographic Provenance Receipt<br/>22 × 300-DPI PNGs + JSON + MD + 25 Full SHA-256 Digests (303.27 s)"]
+    P1 --> SEAL["Cryptographic Provenance Receipt + Live 3D Studio<br/>22 × 300-DPI PNGs + JSON + MD + HUMAN_MITO_ATLAS.html (17/17 Browser PASS)"]
     H19 --> SEAL
 ```
 
@@ -102,7 +142,7 @@ Part II enforces the exact same Zero-RNG, Zero-NMF, $p = 0$ discipline as Part I
 
 | Track | Domain & Live Datasets Audited | Headline Quantitative Discovery & Firewall Outcome |
 | :---: | :--- | :--- |
-| **H0** | Algebraic & Algorithmic Gate | **224/224** startup self-tests passed (`82` new Part II checks); AST zero-RNG; cyclic descent $\sum D = 0$ (`< 1e-14`); end-to-end runtime **`303.27 s`**. |
+| **H0** | Algebraic & Algorithmic Gate | **224/224** startup self-tests passed (`82` new Part II checks); AST zero-RNG; cyclic descent $\sum D = 0$ (`< 1e-14`); end-to-end runtime **`303.27 s`**; companion Studio **`17/17`** browser self-tests passed. |
 | **H14** | 8-Module Cascade (`GSE147507`) & 19-Cohort `chrM-13` | Relative `Warburg - OXPHOS` switch positive **`7/7`** ($p = 0.0156$). **Firewall:** Absolute Warburg/PPP/DMV are **suppressed vs. mock**; clinical blood `chrM-13` collapse is heavily confounded by neutrophil shift `M9` ($\rho_S = -0.800, p = 3.11\times 10^{-3}$). |
 | **H15** | 12-Stage Assembly Line (`194,157` GRCh38.p13 genes) | Pure-cell (`0%` neutrophil) viral chokepoint reaches **`13:0`** unanimity at Mitoribosome (`-0.393`), TOM/TIM (`-0.331`), and NucOX (`-0.494`). **Firewall:** Inside-`chrM` `ND6-H12` ($p = 0.388$) and `PolyA6-Comp7` ($p = 0.774$) are **null**. |
 | **H16** | 6-Way Pan-Pathogen Pure-Cell Showdown (`n = 23`) | Three orthogonal modes: **Mode A** lytic power-strip (`HSV-1` Gap `+2.273`), **Mode B** oncogenic overclock (`EBV` NucOX `+1.163`, Gap `-2.284`; lytic vs. persistent herpes $q_{\text{BH}} = 0.0336$), **Mode C** bacterial `ACOD1` brake (`+7.221` vs. `+0.000`, $q_{\text{BH}} = 0.0395$). |
@@ -203,7 +243,7 @@ Every primary finding of Part II is sealed alongside every explicitly falsified,
 
 | Track / Audit Claim | Verdict | Exact Quantitative Basis & Explicit Boundary Condition |
 | :--- | :---: | :--- |
-| **H0.** Algebraic & Zero-RNG Gate | **PASS** | `224/224` self-tests passed (`82` new Part II checks); AST zero-RNG; cyclic descent $\sum D = 0$ (`< 1e-14`). |
+| **H0.** Algebraic & Zero-RNG Gate | **PASS** | `224/224` Python self-tests + `17/17` live browser self-tests passed; AST zero-RNG; cyclic descent $\sum D = 0$ (`< 1e-14`). |
 | **H14.** Warburg Switch & Blood `chrM` | **PASS / CONFOUNDED** | Relative `Warburg - OXPHOS` positive `7/7` ($p = 0.0156$). *Firewall:* Absolute Warburg/PPP/DMV are **suppressed vs. mock**; blood `chrM-13` collapse is heavily **confounded** by neutrophil shift `M9` ($\rho_S = -0.800, p = 3.1\times 10^{-3}$). |
 | **H15.** 12-Stage Bottleneck Forensics | **PASS / NULL** | Pure-cell viral chokepoint is `13:0` down at Mitoribosome (`-0.393`), TOM/TIM (`-0.331`), and NucOX (`-0.494`). *Firewall:* Inside-`chrM` `ND6-H12` ($p = 0.388$) and `PolyA6-Comp7` ($p = 0.774$) are **null**. |
 | **H16.** 6-Way Pan-Pathogen Modes | **PASS / SCOPED** | Tri-modal split confirmed: Lytic vs. Persistent Herpes Gap $q_{\text{BH}} = 0.0336$; Bacterial `ACOD1` `+7.221` vs. `0.000` ($q_{\text{BH}} = 0.0395$). *Firewall:* `HSV-1` vs. `HCMV/EBV` ($r_{\text{rb}} = \pm 1.0, p = 0.0571, q_{\text{BH}} = 0.143$) power-bounded by $n = 3$ vs. $4$. |
@@ -219,10 +259,14 @@ Every primary finding of Part II is sealed alongside every explicitly falsified,
 mito-torus-atlas-part2/
 ├── README.md                                                     # This document
 ├── LICENSE                                                       # MIT License
+├── HUMAN_MITO_ATLAS.html                                         # Live Zero-RNG Interactive 3D Studio (GitHub Pages, 17/17 Browser PASS)
 ├── human_mitochondrial_torus_atlas_part2_manuscript.pdf          # Publication-ready Part II preprint (24 pp., v2.0.4)
 ├── human_mitochondrial_torus_atlas_part2_manuscript.tex          # Full LaTeX source (Overleaf & local pdflatex ready)
 ├── human_mito_atlas_v204.py                                      # Standalone Zero-RNG, p=0 verification engine (224/224 self-tests)
 ├── data_human_mito/                                              # Frozen NCBI GEO (23 cohorts), RefSeq (25 genomes) & GRCh38.p13 caches
+│   ├── cache/
+│   ├── human_mito_manifest.json
+│   └── scren_mito.png                                            # Interactive 3D Studio hero preview screenshot
 └── results_human_mito_atlas/
     ├── HUMAN_MITO_ATLAS_REPORT.md                                # Auto-generated full Markdown audit report (Tracks H0–H19)
     ├── HUMAN_MITO_ATLAS_RUN_LOG.txt                              # Complete deterministic execution log (303.27 s)
@@ -246,7 +290,7 @@ mito-torus-atlas-part2/
 
 ## Quickstart, Independent Audit Checklist & CLI Reference
 
-**Minimal Dependencies:** Python 3.9+, `numpy`, and `matplotlib` (optional, only for 300-DPI figures). Zero SciPy, PyTorch, TensorFlow, or scikit-learn dependencies.
+**Minimal Dependencies:** Python 3.9+, `numpy`, and `matplotlib` (optional, only for 300-DPI figures). Zero SciPy, PyTorch, TensorFlow, or scikit-learn dependencies. For interactive browser exploration, simply open [`HUMAN_MITO_ATLAS.html`](https://dr-logvinovich.github.io/mito-torus-atlas-part2/HUMAN_MITO_ATLAS.html) online or locally with zero dependencies.
 
 ```bash
 # Clone the repository (includes frozen caches for offline reproduction)
@@ -265,7 +309,7 @@ python3 human_mito_atlas_v204.py --all
 ```
 
 ### Independent 3-Step Reviewer Audit Checklist
-1. **Verify Zero-RNG & Algebra:** Run `--self-test` and confirm `ALL 224/224 SELF-TESTS PASSED! (Zero-RNG AST Verified)` with script SHA-256 `abb3d4fb...`.
+1. **Verify Zero-RNG & Algebra:** Run `--self-test` and confirm `ALL 224/224 SELF-TESTS PASSED! (Zero-RNG AST Verified)` with script SHA-256 `abb3d4fb...` (or open [`HUMAN_MITO_ATLAS.html`](https://dr-logvinovich.github.io/mito-torus-atlas-part2/HUMAN_MITO_ATLAS.html) and inspect the `17/17 PASS` live browser proof modal).
 2. **Verify Frozen Offline Reproduction:** Run `--all --offline` to regenerate every JSON table, Markdown report, and 300-DPI figure strictly from `data_human_mito/` without network calls.
 3. **Verify Cryptographic Integrity:** Run the one-line Python SHA-256 verifier below to confirm all 25 archived artifacts match `human_mito_atlas_receipt.json`.
 
