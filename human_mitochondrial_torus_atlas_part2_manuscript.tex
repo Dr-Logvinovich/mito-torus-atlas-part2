@@ -24,7 +24,7 @@
     linkcolor=accentblue,
     citecolor=accentblue,
     urlcolor=accentblue,
-    pdftitle={The Human Mitochondrial Torus Atlas — Part II (v2.0.3)},
+    pdftitle={The Human Mitochondrial Torus Atlas - Part II (v2.0.3)},
     pdfauthor={Victor Logvinovich and Jean-Claude Perez}
 }
 
@@ -370,7 +370,7 @@ Across the $16\times 16$ interactome, Nuclear OXPHOS couples most tightly with \
 
 Running four unbiased scans across all $12,375$ expressed protein-coding genes yields:
 \begin{itemize}
-    \item \textbf{Scan~A (OXPHOS Co-Collapse):} $4,307$ co-collapsing versus $92$ anti-collapsing genes ($q_{\mathrm{BH}} < 0.05$), discovering \texttt{UROD} (cytosolic 5th heme biosynthesis enzyme, $\rho_S = +0.966$, $q = 3.07\times 10^{-11}$), \texttt{RNF181} ($+0.957$), \texttt{RNF5} (ER-MAM E3 ligase regulating MAVS/STING, $+0.957$), \texttt{STOML2} (IMM cardiolipin supercomplex scaffold, $+0.956$), \texttt{PSMB6} ($+0.952$), \texttt{CDK5} ($+0.952$), and \texttt{PSMC5} ($+0.952$).
+    \item \textbf{Scan~A (OXPHOS Co-Collapse):} $4,307$ co-collapsing versus $92$ anti-collapsing genes ($q_{\mathrm{BH}} < 0.05$), discovering \texttt{UROD} (cytosolic 5th heme biosynthesis enzyme, $\rho_S = +0.966$, $q = 3.07\times 10^{-11}$), and---excluding canonical Complex~I subunit \texttt{NDUFA8} ($+0.964$), formally filtered in Track~H18---\texttt{RNF181} ($+0.957$), \texttt{RNF5} (ER-MAM E3 ligase regulating MAVS/STING, $+0.957$), \texttt{STOML2} (IMM cardiolipin supercomplex scaffold, $+0.956$), \texttt{PSMB6} ($+0.952$), \texttt{CDK5} ($+0.952$), and \texttt{PSMC5} ($+0.952$).
     \item \textbf{Scan~B (Lytic vs.\ Persistent Herpes Antipode):} \texttt{FOXM1} ($-0.44$ vs.\ $+2.41$), \texttt{GNPDA1} ($-0.35$ vs.\ $+1.88$), \texttt{LMNB2}, \texttt{ICMT}, \texttt{TMEM250}, \texttt{FASN} ($-0.27$ vs.\ $+1.69$), \texttt{PHF19}, and \texttt{PXMP2} all achieve complete separation ($r_{\mathrm{rb}} = -1.000$, $p = 2.26\times 10^{-4}$, $q_{\mathrm{BH}} = 0.0219$).
     \item \textbf{Scan~C (Baseline-Filter Diagnostic):} Standard expression-in-all-cohorts filtering drops zero-baseline inducible genes such as \texttt{ACOD1} (rank \texttt{None}), leaving \texttt{SOCS3} ($+5.81$), \texttt{TNFSF9} ($+5.45$), and \texttt{IL1B} ($+5.40$) at the top---directly motivating Track~H18's inducible-safe scanner.
     \item \textbf{Scan~D (Whole-Cell Ruxolitinib Partition):} Separates $619$ downregulated and $1,154$ upregulated \textbf{JAK-independent direct viral hijack genes} (\texttt{TM4SF4} $-3.20$, \texttt{SPP1} $-2.42$, \texttt{CYBA} $-2.29$, \texttt{SERPINH1} $-2.26$, \texttt{PRDX1} $-2.13$) from $154$ \textbf{JAK--STAT-reversed ISGs} (\texttt{OASL} $+6.76$/Rux $-5.06$, \texttt{IFIT1} $+6.68$/$-5.01$, \texttt{CMPK2} $+5.49$/$-4.76$, \texttt{MX1} $+5.31$/$-4.65$).
@@ -592,7 +592,7 @@ Five explicit boundaries scope Part~II:
 \section{Data, Code Availability, and Cryptographic Provenance}
 \label{sec:data}
 
-All 23 human wet-lab RNA-seq datasets are publicly archived on NCBI GEO (Appendix Table~\ref{tab:a1}), and all 25 reference viral, endosymbiont, and bacterial genomes plus official GRCh38.p13 gene annotations (\nolinkurl{Homo_sapiens.gene_info}) are publicly archived on NCBI RefSeq/FTP. To preserve strict independent reproducibility from Part~I (\url{https://github.com/Dr-Logvinovich/mito-torus-atlas}, v1.7.2), the complete Part~II autonomous Zero-RNG engine (\texttt{human\_mito\_atlas\_v203.py}, MIT License), frozen input caches (\texttt{data\_human\_mito/}), and all sealed outputs (\texttt{results\_human\_mito\_atlas/}) are archived in an independent repository at \url{https://github.com/Dr-Logvinovich/mito-torus-atlas-part2}. End-to-end deterministic recomputation completes in $328.21\;\mathrm{s}$ (\texttt{python3 human\_mito\_atlas\_v203.py -{}-all}, or \texttt{-{}-all -{}-offline}) and seals FIPS~180-4 SHA-256 digests across all 25 outputs (11 core Part~II artifacts in Table~\ref{tab:receipt2}; companion Part~I figures \texttt{fig\_H1}--\texttt{fig\_H14} are identically sealed in \texttt{human\_mito\_atlas\_receipt.json}).
+All 23 human wet-lab RNA-seq datasets are publicly archived on NCBI GEO (Table~\ref{tab:h19_resp} and Appendix Table~\ref{tab:a1}), and all 25 reference viral, endosymbiont, and bacterial genomes plus official GRCh38.p13 gene annotations (\nolinkurl{Homo_sapiens.gene_info}) are publicly archived on NCBI RefSeq/FTP. To preserve strict independent reproducibility from Part~I (\url{https://github.com/Dr-Logvinovich/mito-torus-atlas}, v1.7.2), the complete Part~II autonomous Zero-RNG engine (\texttt{human\_mito\_atlas\_v203.py}, MIT License), frozen input caches (\texttt{data\_human\_mito/}), and all sealed outputs (\texttt{results\_human\_mito\_atlas/}) are archived in an independent repository at \url{https://github.com/Dr-Logvinovich/mito-torus-atlas-part2}. End-to-end deterministic recomputation completes in $328.21\;\mathrm{s}$ (\texttt{python3 human\_mito\_atlas\_v203.py -{}-all}, or \texttt{-{}-all -{}-offline}) and seals FIPS~180-4 SHA-256 digests across all 25 outputs (11 core Part~II artifacts in Table~\ref{tab:receipt2}; companion Part~I figures \texttt{fig\_H1}--\texttt{fig\_H14} are identically sealed in \texttt{human\_mito\_atlas\_receipt.json}).
 
 \begin{table}[htbp]
 \centering
@@ -695,11 +695,11 @@ Human \texttt{chrM} H12 ($+$) & \texttt{chrM} & $44.4\%$ & $0.641$ & $51.8\%$ & 
 Human \texttt{chrM} \texttt{ND6} ($-$) & \texttt{chrM} & $42.7\%$ & $0.608$ & $61.5\%$ & $35.1\%$ & $42.1\%$ & $42.1\%$ \\
 \midrule
 SARS-CoV-2 & RNA\_Resp & $38.0\%$ & $0.408$ & $71.8\%$ & $12.9\%$ & $27.1\%$ & $18.5\%$ \\
-Influenza A (H1N1, 8 seg) & Influenza\_RNA & $43.4\%$ & $0.452$ & $55.7\%$ & --- & $10.0\%$ & $20.5\%$ \\
-Influenza B (Lee40, 8 seg) & Influenza\_RNA & $40.2\%$ & $0.331$ & $63.1\%$ & --- & $21.8\%$ & $16.9\%$ \\
-HSV-1 (HHV-1) & Alpha\_Herpes & $68.3\%$ & $1.009$ & $16.6\%$ & --- & $1.8\%$ & $9.0\%$ \\
-HSV-2 (HHV-2) & Alpha\_Herpes & $70.4\%$ & $1.059$ & $13.0\%$ & --- & $1.0\%$ & $6.5\%$ \\
-VZV (HHV-3) & Alpha\_Herpes & $46.0\%$ & $1.136$ & $57.7\%$ & --- & $32.1\%$ & $17.9\%$ \\
+Influenza A (H1N1, 8 seg) & Influenza\_RNA & $43.4\%$ & $0.452$ & $55.7\%$ & $24.1\%$ & $10.0\%$ & $20.5\%$ \\
+Influenza B (Lee40, 8 seg) & Influenza\_RNA & $40.2\%$ & $0.331$ & $63.1\%$ & $18.9\%$ & $21.8\%$ & $16.9\%$ \\
+HSV-1 (HHV-1) & Alpha\_Herpes & $68.3\%$ & $1.009$ & $16.6\%$ & $37.9\%$ & $1.8\%$ & $9.0\%$ \\
+HSV-2 (HHV-2) & Alpha\_Herpes & $70.4\%$ & $1.059$ & $13.0\%$ & $39.4\%$ & $1.0\%$ & $6.5\%$ \\
+VZV (HHV-3) & Alpha\_Herpes & $46.0\%$ & $1.136$ & $57.7\%$ & $21.6\%$ & $32.1\%$ & $17.9\%$ \\
 HCMV (HHV-5) & DNA\_Herpes & $57.5\%$ & $1.193$ & $29.1\%$ & $32.8\%$ & $5.8\%$ & $15.7\%$ \\
 EBV (HHV-4) & DNA\_Onco & $59.5\%$ & $0.614$ & $31.9\%$ & $31.1\%$ & $3.9\%$ & $9.9\%$ \\
 KSHV (HHV-8) & DNA\_Onco & $53.8\%$ & $0.816$ & $38.9\%$ & $29.9\%$ & $8.6\%$ & $13.6\%$ \\
