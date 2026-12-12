@@ -1,0 +1,875 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage[a4paper, margin=2.0cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\definecolor{accentblue}{RGB}{24, 68, 122}
+\definecolor{slategray}{RGB}{71, 85, 105}
+\definecolor{passgreen}{RGB}{21, 115, 71}
+\definecolor{warnamber}{RGB}{168, 98, 0}
+\definecolor{failred}{RGB}{176, 42, 55}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accentblue,
+    citecolor=accentblue,
+    urlcolor=accentblue,
+    pdftitle={The Human Mitochondrial Torus Atlas - Part II (v2.0.4)},
+    pdfauthor={Victor Logvinovich and Jean-Claude Perez}
+}
+
+\captionsetup{font=small, labelfont=bf}
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.12}
+\emergencystretch=1.5em
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+% Helper macro: cleanly scales wide tables to exact text width without margin overflow
+\newsavebox{\fittablebox}
+\newcommand{\fittable}[1]{%
+  \sbox{\fittablebox}{#1}%
+  \ifdim\wd\fittablebox>\textwidth\resizebox{\textwidth}{!}{\usebox{\fittablebox}}\else\usebox{\fittablebox}\fi%
+}
+
+% Helper macro: loads image from Overleaf figures/, repo results_human_mito_atlas/figures/, or root
+\newcommand{\atlasfigure}[3]{%
+\begin{figure}[htbp]
+\centering
+\IfFileExists{figures/#1}{%
+    \includegraphics[width=\textwidth]{figures/#1}%
+}{%
+    \IfFileExists{results_human_mito_atlas/figures/#1}{%
+        \includegraphics[width=\textwidth]{results_human_mito_atlas/figures/#1}%
+    }{%
+        \IfFileExists{../results_human_mito_atlas/figures/#1}{%
+            \includegraphics[width=\textwidth]{../results_human_mito_atlas/figures/#1}%
+        }{%
+            \IfFileExists{#1}{%
+                \includegraphics[width=\textwidth]{#1}%
+            }{%
+                \fbox{\parbox{0.94\textwidth}{\centering\vspace{1.0cm}\small\texttt{Upload figure file: \detokenize{#1}}\vspace{1.0cm}}}%
+            }%
+        }%
+    }%
+}
+\caption{#2}
+\label{#3}
+\end{figure}
+}
+
+\title{\textbf{\Large The Human Mitochondrial Torus Atlas --- Part II:}\\[0.25em]
+\textbf{\large Pan-Pathogen Bioenergetics, Whole-Cell 16-Organelle Interactome,}\\
+\textbf{\large 5-Layer Cellular Torus Descent, Virocell Autonomy, and Virus-Free Causal Validation}}
+
+\author{%
+\textbf{Victor Logvinovich}$^{1}$ and \textbf{Jean-Claude Perez}$^{2}$\\[0.7em]
+\small $^{1}$Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics),\\
+\small Kobrin, Belarus. \texttt{lomakez@icloud.com}, ORCID: \href{https://orcid.org/0009-0007-2040-6955}{0009-0007-2040-6955}\\[0.4em]
+\small $^{2}$PhD in Mathematics and Computer Science, Retired IBM AI European Research Centre, Montpellier;\\
+\small Luc Montagnier Foundation. \texttt{jeanclaudeperez2@gmail.com}, ORCID: \href{https://orcid.org/0000-0001-6446-2042}{0000-0001-6446-2042}%
+}
+
+\date{\small December 12, 2026 (Preprint v2.0.4)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In Part~I of the \textit{Human Mitochondrial Torus Atlas} (v1.7.2, Tracks~H0--H13)~\cite{Logvinovich2026Part1}, we established a zero-random-number-generator (Zero-RNG), zero-NMF, zero-free-parameter ($p = 0$) Klein four-group ($V_4$) architecture for the 25th human chromosome (\texttt{chrM}) and demonstrated coordinated SARS-CoV-2 OXPHOS and mitoribosome suppression in a single bulk RNA-seq cohort lacking \texttt{chrM}-encoded transcripts. Six fundamental biological questions remained unresolved: (1)~whether viral mitochondrial shutdown generalizes across diverse human pathogens and directly suppresses the 13 \texttt{chrM}-encoded mRNAs once leukocyte-composition confounders are removed; (2)~where along the 12-stage $\mathrm{DNA \to RNA \to tRNA \to Mitoribosome \to TOM/TIM \to OXPHOS}$ assembly line the primary bottleneck strikes; (3)~how lytic viruses, oncogenic herpesviruses, and autonomous bacteria partition across bioenergetic state space; (4)~how mitochondrial collapse propagates across all 16 cellular organelles and whether organelle codon usage explains vulnerability; (5)~what host cofactor circuit-breakers separate JAK--STAT interferon signaling from direct pathogen-driven bioenergetic hijacking across 15,616 genes and the virocell autonomy spectrum; and (6)~whether virus-free pharmacological or genetic perturbations causally phenocopy the viral state. Here we present \textbf{Part~II of the Human Mitochondrial Torus Atlas (v2.0.4, Tracks~H14--H19)}, expanding the autonomous Zero-RNG verification engine to $224/224$ mandatory startup self-tests ($303.27\;\mathrm{s}$ end-to-end runtime; SHA-256 sealed across all 25 repository outputs) and auditing \textbf{23 independent NCBI GEO human wet-lab RNA-seq cohorts} (19 infection cohorts plus 4 virus-free perturbation cohorts; $194,157$ official NCBI GRCh38.p13 genes) alongside 25 complete viral, endosymbiont, and bacterial genomes.
+Across six new tracks governed by explicit anti-overclaim firewalls, we demonstrate:
+(i)~a \textbf{Blood Neutrophil Confounder Firewall} across 11 clinical whole-blood contrasts proving that apparent blood \texttt{chrM-13} collapse is heavily driven by neutrophil-to-lymphocyte granulopoiesis shift ($\rho_S = -0.800$, $p = 3.11\times 10^{-3}$), whereas in pure-cell epithelial culture (0\% neutrophil bias) lytic viruses suppress nuclear OXPHOS while sparing or elevating \texttt{chrM} transcripts (positive mitonuclear gap) and drive a $7/7$ relative $\mathrm{Warburg - OXPHOS}$ switch ($p = 0.0156$) despite absolute glycolysis and PPP suppression;
+(ii)~12-stage assembly-line forensics pinpointing the universal pure-cell viral chokepoint ($13:0$ contrasts down) strictly to nuclear-encoded Mitoribosomes ($-0.393$), TOM/TIM import ($-0.331$), and Nuclear OXPHOS ($-0.494$), while falsifying selective inside-\texttt{chrM} \texttt{ND6} ($p = 0.388$) or poly-A stop ($p = 0.774$) mRNA depletion;
+(iii)~a 6-way pan-pathogen pure-cell showdown uncovering \textbf{three orthogonal bioenergetic strategies}---Mode~A lytic power-strip (RNA respiratory viruses, Influenza~A, and extreme \texttt{HSV-1}, mitonuclear gap $+2.273$), Mode~B oncogenic mitochondrial overclock (\texttt{EBV}, Nuclear OXPHOS $+1.163$, Mitoribosomes $+1.533$, mitonuclear gap $-2.284$; lytic vs.\ persistent herpes gap $r_{\mathrm{rb}}=+0.923$, $q_{\mathrm{BH}}=0.0336$), and Mode~C host antibacterial itaconate brake (\textit{Listeria}/\textit{Salmonella} in human macrophages, \texttt{ACOD1} $+7.221$ vs.\ $+0.000$ in 21 viral contrasts, $q_{\mathrm{BH}}=0.0395$);
+(iv)~a $16\times 16$ whole-cell organelle interactome (after excising virus-free IFN-$\beta$ cytokine controls, $n = 22$ drug-free pure-cell contrasts) linking Nuclear OXPHOS tightly to Mitoribosome+TOM/TIM ($+0.986$), Nucleus DNA/Pol~II ($+0.950$), and 26S Proteasome ($+0.827$), alongside an explicit falsification of the organelle codon-filter theory ($p \ge 0.173$);
+(v)~inducible-safe genome-wide discovery across $15,616$ protein-coding genes recovering \texttt{ACOD1} at rank~\#2 for bacterial-macrophage specificity ($\Delta = +7.22$, $p = 8.66\times 10^{-3}$) and the IMM cardiolipin scaffold \texttt{STOML2} (\#1, $\rho_S = +0.979$) alongside the strictly cytosolic heme enzyme \texttt{UROD} (\#2 overall, \#1 strictly cytosolic, $\rho_S = +0.977$, $q_{\mathrm{BH}} = 4.36\times 10^{-11}$) after excluding canonical OXPHOS/MRP/mtRNA subunits, coupled with a closed 5-layer cellular torus descent accounting operator ($\sum_{k=1}^5 D_{k\to k+1} \equiv 0$, localizing the maximal internal \texttt{RNA\_Resp} drop directly to the $D_{3\to 4}$ Cytosol$\to$Heme/Fe--S boundary at $-0.26$), a direct wet-lab Ruxolitinib falsification of PARP-only NAD$^+$ shutdown (\texttt{PARP9--14} $-2.62$ vs.\ Heme $+0.18$, [Fe--S] $+0.20$), and a 4-axis quantitative virocell autonomy spectrum separating large herpesviruses and bacteria from small ($<30\;\mathrm{kb}$) viral genomes ($p = 4.00\times 10^{-4}$); and
+(vi)~virus-free causal perturbation validation across 9 human drug/knockout contrasts proving that mitochondrial import blockade (\texttt{MitoBloCK6}, 10-axis IFN-free cosine $+0.60$--$+0.62$ across RNA/Flu/Bacteria, $8/10$ sign agreement) and endogenous succinylacetone heme blockade (\texttt{GSTZ1-KO}, 10-axis $+0.52$, 9-axis no-\texttt{P08} sensitivity $+0.86$, $9/10$ sign agreement, exact binomial $p = 0.0215$) causally phenocopy lytic infection, whereas acute sub-depleting \texttt{POLRMT} inhibition (\texttt{IMT1}, $-0.71$ to $-0.90$) and pyrimidine knockdown (\texttt{siCAD}, $-0.61$, $1/10$ sign agreement) are cleanly falsified as standalone lytic mimics.
+\end{abstract}
+
+\noindent\textbf{Keywords:} pan-pathogen bioenergetics; mitonuclear gap; neutrophil confounder firewall; 16-organelle interactome; 5-layer cellular torus ($\mathbb{Z}/5\mathbb{Z}$); heme biosynthesis (\texttt{UROD}); [Fe--S] clusters; virocell autonomy; \texttt{ACOD1} itaconate; succinylacetone; \texttt{MitoBloCK6}; host-directed antiviral chokepoints.
+
+\vspace{0.35em}
+\noindent\textbf{Code \& Data Availability (Part~II):} \url{https://github.com/Dr-Logvinovich/mito-torus-atlas-part2}\\
+\noindent\textbf{Companion Part~I Repository:} \url{https://github.com/Dr-Logvinovich/mito-torus-atlas}
+
+\vspace{0.6em}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{Significance Statement.}
+Do human viruses shut down mitochondria via interferon-induced PARP NAD$^+$ depletion, direct mtDNA transcription arrest, or host codon-usage competition---and how do they differ from oncogenic herpesviruses and metabolically autonomous bacteria? Auditing 23 independent human wet-lab RNA-seq cohorts (19 infection plus 4 virus-free perturbation studies) with a strictly deterministic, zero-RNG, zero-parameter ($p = 0$) engine verified across 224 self-tests resolves these questions simultaneously. First, apparent \texttt{chrM} transcript collapse in patient whole blood is largely a neutrophil-expansion composition artifact ($\rho_S = -0.800$), whereas pure-cell cultures reveal a three-way thermodynamic split between lytic power-stripping viruses, mitochondrial-overclocking EBV B-cell blasts, and \texttt{ACOD1}-braked bacterial macrophages. Second, unbiased scanning of 15,616 human protein-coding genes pinpoints the IMM cardiolipin scaffold \texttt{STOML2} ($\rho_S = +0.979$), the 8-enzyme Mito$\to$Cytosol$\to$Mito heme loop (\texttt{UROD} $\rho_S = +0.977$), [Fe--S] clusters, and IMM import gates as JAK-independent master switches. Third, virus-free human perturbation data provide direct causal confirmation: blocking mitochondrial protein import (\texttt{MitoBloCK6}, $\cos = +0.60$, $8/10$ signs) or endogenous heme synthesis (\texttt{GSTZ1-KO}/succinylacetone, 9-axis no-\texttt{P08} $\cos = +0.86$, $9/10$ signs) phenocopies lytic viral bioenergetics, whereas acute sub-depleting \texttt{POLRMT} blockade (\texttt{IMT1}) or silencing IFN via Ruxolitinib does not.}}
+
+\vspace{0.6em}
+\tableofcontents
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
+
+% ============================================================================
+% SECTION 1: INTRODUCTION & MATHEMATICAL ARCHITECTURE (TRACK H0 EXTENSION)
+% ============================================================================
+\section{Introduction and Mathematical Architecture (Track H0 Extension)}
+\label{sec:intro}
+
+Part~I of the \textit{Human Mitochondrial Torus Atlas} (v1.7.2, Tracks~H0--H13)~\cite{Logvinovich2026Part1} audited the circular $16,569\;\mathrm{bp}$ human mitochondrial chromosome (\texttt{chrM}, \texttt{NC\_012920.1}) across evolutionary, clinical, oncological, thermodynamic, pharmacological, and central-dogma scales. While Part~I confirmed that SARS-CoV-2 suppresses nuclear-encoded OXPHOS ($22/23$ subunits down, $p = 5.72\times 10^{-6}$) and mitoribosomes ($\rho_S^{\mathrm{ws}} = +0.916$) upstream of JAK--STAT signaling in \texttt{GSE147507}~\cite{BlancoMelo2020}, that published count matrix excluded all 13 \texttt{chrM}-encoded transcripts upstream and sampled only respiratory RNA viruses in a single experimental collection.
+
+Scaling from the isolated mitochondrial ring to the intact human cell demands solving six open problems across independent cohorts and orthogonal pathogen kingdoms:
+\begin{enumerate}
+    \item \textbf{Direct \texttt{chrM-13} Measurement and Leukocyte Confounding (Track~H14):} When all 13 \texttt{chrM} mRNAs are recovered via official NCBI GRCh38.p13 Entrez/Ensembl pipelines across 19 independent human GEO cohorts, do viruses suppress \texttt{chrM} transcripts directly, or does emergency granulopoiesis (neutrophil expansion) confound clinical whole-blood signatures?
+    \item \textbf{12-Stage Assembly-Line Forensics (Track~H15):} Tracking all 12 sequential stages from mtDNA nucleoid replication and \texttt{POLRMT} transcription through tRNA wobble modification, mt-aaRS charging, mitoribosomes, and \texttt{TOM/TIM} import to Nuclear OXPHOS---benchmarked against cytosolic controls---which exact stages collapse unanimously ($13:0$) in pure human cells?
+    \item \textbf{Pan-Pathogen Thermodynamic Taxonomy (Track~H16):} How do lytic respiratory RNA viruses, segmented Influenza~A, lytic $\alpha$-herpesvirus (\texttt{HSV-1}), $\beta$-herpesvirus (\texttt{HCMV}), transforming $\gamma$-herpesvirus (\texttt{EBV}), and metabolically autonomous intracellular bacteria (\textit{Listeria}, \textit{Salmonella}) partition across bioenergetic state space?
+    \item \textbf{Whole-Cell 16-Organelle Propagation and Codon-Filter Falsification (Track~H17):} Does mitochondrial suppression propagate selectively to specific organelles across all 16 cellular compartments and 4 regulated cell-death programs, and does intrinsic organelle codon composition explain viral vulnerability?
+    \item \textbf{Cofactor Circuit-Breakers, Closed 5-Layer Cellular Torus Descent, and Virocell Autonomy (Track~H18):} Can unbiased inducible-safe genome-wide scans across $15,616$ protein-coding genes uncover JAK-independent master switches outside canonical OXPHOS/MRP/mtRNA subunits, formalize whole-cell collapse via a cyclic boundary-accounting operator on $\mathbb{Z}/5\mathbb{Z}$, and quantify the evolutionary boundary between autonomous bacteria, endosymbiont mtDNA, giant dsDNA viruses, large herpesviruses, and small ($<30\;\mathrm{kb}$) viral genomes?
+    \item \textbf{Virus-Free Causal Perturbation and Phenocopy Validation (Track~H19):} In uninfected human cells, which targeted chemical or genetic mitochondrial lesions---heme blockade, import blockade, mitoribosome inhibition, uncoupling, mtDNA depletion, pyrimidine knockdown, or \texttt{POLRMT} blockade---causally reproduce the lytic viral bioenergetic signature?
+\end{enumerate}
+
+\subsection{Zero-RNG, Zero-NMF, \texorpdfstring{$p = 0$}{p = 0} Verification Engine (224/224 Self-Tests)}
+Part~II is executed by the standalone deterministic engine \texttt{human\_mito\_atlas\_v204.py} (\texttt{Zero-RNG AST Verified}, \texttt{Zero-NMF}, $p = 0$ fitted parameters), which preserves full backward verification of Part~I's Tracks~H0--H13 while adding 82 new startup algebraic, parser, statistical, firewall, and rendering self-tests (Checks~143--224, including Red-Team IFN-$\beta$ cytokine-isolation, HPV hardware-pillar, heme-stoichiometry, zero-baseline JAK-status, internal-rupture, and 9-axis sensitivity checks), bringing Track~H0 to \textbf{$224/224$ mandatory startup tests passed} prior to biological data ingestion. Every rank test uses exact dynamic-programming Mann--Whitney~$U$ (with rank-biserial effect size $r_{\mathrm{rb}} = 2U/(n_1 n_2) - 1$), exact two-sided binomial, exact Fisher $2\times 2$, or exact incomplete-beta Spearman rank correlation controlled across test families by Benjamini--Hochberg FDR ($q_{\mathrm{BH}}$)~\cite{Benjamini1995}.
+
+\subsection{Formal Operators Introduced in Part~II}
+Four exact parameter-free mathematical operators unify Tracks~H14--H19:
+\begin{enumerate}
+    \item \textbf{Bioenergetic Yield Ratio and Mitonuclear Gap:} Benchmarking oxidative phosphorylation ($32\;\mathrm{ATP}/\allowbreak\mathrm{Glc}$, malate--aspartate shuttle) against Warburg aerobic glycolysis ($2\;\mathrm{ATP}/\mathrm{Glc}$, exact $16.0\times$ yield ratio), we define the \textbf{relative Warburg switch} $\Delta_{\mathrm{W-OX}} = \log_2\mathrm{FC}(\mathrm{Warburg}) - \log_2\mathrm{FC}(\mathrm{NucOX})$ and the \textbf{Mitonuclear Gap}
+    \begin{equation}
+    \Delta_{\mathrm{mt\text{-}nuc}} = \mathrm{med}\bigl[\log_2\mathrm{FC}(\texttt{chrM-13})\bigr] - \mathrm{med}\bigl[\log_2\mathrm{FC}(\texttt{NucOX-23})\bigr].
+    \label{eq:mtnuc}
+    \end{equation}
+    Positive $\Delta_{\mathrm{mt\text{-}nuc}} > 0$ diagnoses nuclear-encoded OXPHOS suppression with spared/elevated compartmentalized \texttt{chrM} transcripts (lytic shutdown), whereas deeply negative $\Delta_{\mathrm{mt\text{-}nuc}} < 0$ diagnoses either proliferative mtDNA dilution under nuclear OXPHOS overclock (\texttt{EBV}) or neutrophil-driven leukocyte composition collapse in whole blood.
+    \item \textbf{Leukocyte Composition Confounder Proxy ($\mathrm{M9}$):} To firewall whole-blood transcriptomics from emergency granulopoiesis, we define
+    \begin{equation}
+    \begin{aligned}
+    \mathrm{M9} &= \mathrm{med}\bigl[\log_2\mathrm{FC}(\texttt{S100A8, S100A9, CSF3R, FCGR3B, CXCR2, MMP9})\bigr] \\
+                &\quad - \mathrm{med}\bigl[\log_2\mathrm{FC}(\texttt{CD3D, CD3E, CD8A, MS4A1, CD79A, IL7R})\bigr].
+    \end{aligned}
+    \label{eq:m9}
+    \end{equation}
+    \item \textbf{Inducible-Safe Genome-Wide Inclusion Rule:} Standard cross-cohort filters requiring non-zero baseline expression in all cohorts silently discard tightly repressed immune switches (such as bacterial \texttt{ACOD1}) whose mock baseline is near zero. Track~H18 replaces baseline-only filtering with an exact inducible-safe union criterion ($\max\mathrm{CPM} \ge 5$ in treated \textit{or} control), expanding the unbiased protein-coding universe from $12,304$ (Track~H17) to $15,616$ genes without fitted thresholds.
+    \item \textbf{Closed 5-Layer Cellular Torus Descent Operator ($\mathbb{Z}/5\mathbb{Z}$) and IFN-Free Phenocopy Cosine:}
+\end{enumerate}
+
+\begin{definition}[Closed 5-Layer Cellular Torus Descent Accounting Operator ($\mathbb{Z}/5\mathbb{Z}$)]
+\label{def:torus5}
+Partition the intact human cell into five concentric functional layers indexed on the cyclic group $\mathbb{Z}/5\mathbb{Z} = \{L_1, L_2, L_3, L_4, L_5\}$: $L_1$~(Plasma Membrane, Endosomal Entry, and DMV Lipid Factories), $L_2$~(Nucleus, Nuclear Pore, and RNA Pol~II), $L_3$~(Cytosol, 80S Ribosomes, and 26S UPS), $L_4$~(Cofactor Bridge: 8-Enzyme Heme Loop and [Fe--S] Clusters), and $L_5$~(Mitochondrial OXPHOS Core and IMM Power Cables). Let $y_k \in \mathbb{R}$ denote the median $\log_2\mathrm{FC}$ of layer $L_k$ under any pathogen or pharmacological intervention, and define the discrete directed boundary differences across consecutive edges $e_k = (k \to k+1 \bmod 5)$:
+\begin{equation}
+D_{k \to k+1} = y_{(k \bmod 5) + 1} - y_k \quad (k = 1,\dots,5), \qquad
+\Delta_{\mathrm{chrM}-L_5} = y_{\mathrm{chrM}} - y_5.
+\label{eq:torus5}
+\end{equation}
+By exact telescopic cancellation, every cellular perturbation satisfies the cyclic accounting identity
+\begin{equation}
+\sum_{k=1}^{5} D_{k \to k+1} = D_{1\to 2} + D_{2\to 3} + D_{3\to 4} + D_{4\to 5} + D_{5\to 1} \equiv 0,
+\label{eq:kirchhoff}
+\end{equation}
+checked numerically as a software invariant ($|\sum D| < 10^{-14}$ in Track~H0 Check~209).
+\end{definition}
+
+\begin{remark}[Separating Internal Rupture Boundaries from the Net Return Gradient]
+\label{rem:internal}
+Because $D_{5\to 1} = y_1 - y_5 = -\sum_{k=1}^4 D_{k\to k+1}$, any monotonic inward cascade automatically attains its largest single difference on the closing return edge $D_{5\to 1}$. To avoid tautological localization on monotonic profiles (e.g., \texttt{HCMV}), Track~H18 reports the \textbf{maximal internal rupture boundary} $\arg\max_{k \in \{1,2,3,4\}} |D_{k\to k+1}|$ separately from the net membrane-to-OXPHOS return gradient $D_{5\to 1}$ (Track~H0 Check~223).
+\end{remark}
+
+To test virus-free causal phenocopy without circularity from interferon signaling, Track~H19 computes the exact cosine similarity between each perturbation vector $\mathbf{u} \in \mathbb{R}^{10}$ and each pathogen-family median vector $\mathbf{v} \in \mathbb{R}^{10}$ across the 10 \textbf{IFN-free} bioenergetic circuit-breaker axes (all 11 Track~H18 power-switch axes excluding JAK-driven \texttt{P09a} \texttt{PARP9--14/CD38}):
+\begin{equation}
+\cos_{\mathrm{10ax}}(\mathbf{u}, \mathbf{v}) = \frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{u}\|_2\,\|\mathbf{v}\|_2} \in [-1, +1].
+\label{eq:phenocopy}
+\end{equation}
+Because cosine similarity is scale-invariant and can be dominated by a single large-amplitude axis (such as \texttt{P08} HIF/Warburg under \texttt{GSTZ1-KO}), Track~H19 pairs $\cos_{\mathrm{10ax}}$ with a leave-\texttt{P08}-out 9-axis sensitivity cosine ($\cos_{\mathrm{9ax,-P08}}$) and exact directional sign-agreement counts across all 10 non-IFN axes (Track~H0 Check~224).
+
+% ============================================================================
+% SECTION 2: TRACK H14 — BIOENERGETIC CASCADE & NEUTROPHIL FIREWALL
+% ============================================================================
+\section{Viral vs.\ Bacterial Bioenergetic Cascade, Multi-Cohort \texttt{chrM-13}, and the Neutrophil Firewall (Track H14)}
+\label{sec:h14}
+
+\subsection{Anti-Overclaim Audit of the 8-Module Viral Cascade (\texttt{GSE147507})}
+Auto-discovering all $18$ matched contrasts in \texttt{GSE147507}~\cite{BlancoMelo2020} and isolating the $7$ active OXPHOS-shutdown contrasts exposes a crucial distinction between \textit{absolute} and \textit{relative} metabolic rerouting (Table~\ref{tab:h14_verdicts}, Figure~\ref{fig:H15}). While Nuclear OXPHOS (\texttt{M1}, $-0.542$, $0:7$ up:down), Mitoribosomes (\texttt{M2}, $-0.437$, $0:7$, $\rho_S^{\mathrm{ws}} = +0.916$, $q_{\mathrm{BH}} = 2.56\times 10^{-31}$), and $\beta$-Oxidation/TCA (\texttt{M3}, $-0.367$, $0:7$, $\rho_S^{\mathrm{ws}} = +0.760$) suffer unanimous confirmed collapse opposite to IFN/ER viral alarm (\texttt{M8}, $+2.967$, $7:0$, $\rho_S^{\mathrm{ws}} = -0.561$), absolute Warburg glycolysis (\texttt{M4}, $-0.254$, $2:5$), Pentose Phosphate Pathway (\texttt{M5}, $-0.574$, $0:7$), and Glutamine/Lipid DMV synthesis (\texttt{M6}, $-0.598$, $2:5$) are actually \textbf{co-suppressed relative to mock} ($\rho_S^{\mathrm{ws}} = +0.459$ to $+0.826$). Yet because OXPHOS collapses harder than glycolysis in every active contrast, the \textbf{relative $\mathrm{Warburg - OXPHOS}$ switch} is positive in \textbf{$7/7$ ($100\%$)} of active contrasts (median $+0.354\;\log_2\mathrm{FC}$, exact binomial $p = 0.0156$). Standard claims of universal absolute viral Warburg/PPP upregulation are therefore refuted by our anti-overclaim firewall: productive RNA viral infection induces a \textit{relative} glycolytic sparing under global catabolic shutdown.
+
+\begin{table}[htbp]
+\centering
+\caption{Track H14: Anti-Overclaim 8-Module Bioenergetic Cascade Verdicts Across Active OXPHOS-Shutdown Contrasts in \texttt{GSE147507} ($n = 7$ Active Contrasts; Within-Series $\rho_S^{\mathrm{ws}}$ Across All Samples).}
+\label{tab:h14_verdicts}
+\fittable{%
+\footnotesize
+\begin{tabular}{l r c r l}
+\toprule
+\textbf{Bioenergetic Module} & \textbf{Med $\log_2\mathrm{FC}$} & \textbf{Up:Down} & \textbf{Within-Series $\rho_S^{\mathrm{ws}}$ ($q_{\mathrm{BH}}$)} & \textbf{Anti-Overclaim Verdict} \\
+\midrule
+\textbf{M1\_OXPHOS\_ETC} & $-0.542$ & $0:7$ & $+1.000$ ($0.00$) & \textcolor{passgreen}{\texttt{CONFIRMED\_COLLAPSE}} \\
+\textbf{M2\_Mitoribosome} & $-0.437$ & $0:7$ & $+0.916$ ($2.56\times 10^{-31}$) & \textcolor{passgreen}{\texttt{CONFIRMED\_COLLAPSE}} \\
+\textbf{M3\_BetaOx\_TCA} & $-0.367$ & $0:7$ & $+0.760$ ($1.37\times 10^{-15}$) & \textcolor{passgreen}{\texttt{CONFIRMED\_COLLAPSE}} \\
+\textbf{M4\_Warburg\_Glycolysis} & $-0.254$ & $2:5$ & $+0.459$ ($2.33\times 10^{-5}$) & \textcolor{warnamber}{\texttt{INVERTED\_SUPPRESSED\_VS\_MOCK}} \\
+\textbf{M5\_PPP\_Ribose\_NADPH} & $-0.574$ & $0:7$ & $+0.826$ ($3.69\times 10^{-20}$) & \textcolor{warnamber}{\texttt{INVERTED\_SUPPRESSED\_VS\_MOCK}} \\
+\textbf{M6\_Glutamine\_Lipid\_DMV} & $-0.598$ & $2:5$ & $+0.619$ ($2.37\times 10^{-9}$) & \textcolor{warnamber}{\texttt{INVERTED\_SUPPRESSED\_VS\_MOCK}} \\
+\textbf{M7\_Mito\_Dynamics\_Shield} & $-0.188$ & $2:5$ & $+0.582$ ($3.14\times 10^{-8}$) & \texttt{CO\_SUPPRESSED\_WITH\_OXPHOS} \\
+\textbf{M8\_IFN\_ER\_Viral\_Alarm} & $+2.967$ & $7:0$ & $-0.561$ ($1.02\times 10^{-7}$) & \textcolor{passgreen}{\texttt{CONFIRMED\_ACTIVATED}} \\
+\midrule
+\multicolumn{5}{l}{\textbf{Relative Carbon Switch (\texttt{M4 Warburg} minus \texttt{M1 OXPHOS}):} Positive in $\mathbf{7/7}$ active contrasts (median $+0.354$, exact binomial $p = 0.0156$).} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\atlasfigure{fig_H15_viral_mito_hijack_cascade.png}{Track H14 --- Viral--Mitochondrial Bioenergetic Hijacking Cascade (\texttt{GSE147507} + Multi-Cohort NCBI GRCh38.p13 \texttt{chrM-13}). \textbf{A:} 8-module anti-overclaim heatmap across all 18 auto-discovered \texttt{GSE147507} contrasts. \textbf{B:} Relative carbon rerouting away from OXPHOS showing the unanimous $7/7$ positive $\mathrm{Warburg - OXPHOS}$ switch ($p = 0.0156$). \textbf{C:} Exact within-series vs.\ pooled Spearman coupling of modules M2--M8 with Nuclear OXPHOS (\texttt{M1}). \textbf{D:} Direct NCBI GRCh38.p13 13-gene \texttt{chrM} vs.\ Nuclear OXPHOS and Warburg shifts across independent bacterial and viral cohorts ($n = 16$).}{fig:H15}
+
+\subsection{19-Cohort Direct \texttt{chrM-13} Audit and the Blood Neutrophil Confounder Firewall}
+To recover all 13 \texttt{chrM}-encoded protein-coding transcripts excluded from the original \texttt{GSE147507} count table, we parsed official NCBI GRCh38.p13 Entrez/Ensembl count matrices across \textbf{19 independent human GEO cohorts} comprising 36 matched contrasts ($30$ viral, $6$ bacterial; full ledger in Appendix Table~\ref{tab:a1}) spanning pure epithelial/fibroblast/B-cell/macrophage cultures, airway swabs, and clinical whole blood/PBMC~\cite{Overmyer2021,Arunachalam2020,Levy2021,Thair2021,Mick2020,McClain2021,Lieberman2020,Nedelec2016,Baghela2022,Singhania2018,Heinz2018,Wang2019,GEO_GSE149273,GEO_GSE154918,GEO_GSE124118,GEO_GSE100576,GEO_GSE120890,GEO_GSE99454}.
+
+Stratifying by anatomical compartment immediately unmasks a pervasive confounder in clinical mitochondrial transcriptomics (Figure~\ref{fig:H16}):
+\begin{itemize}
+    \item \textbf{Whole-Blood Neutrophil Confounder Firewall ($n = 11$ blood contrasts):} Across clinical blood cohorts, the neutrophil-to-lymphocyte shift \texttt{M9} correlates sharply and negatively with \texttt{chrM-13} ($\rho_S = -0.800$, exact $p = 3.11\times 10^{-3}$), while showing no correlation with Nuclear OXPHOS ($\rho_S = -0.100$, $p = 0.770$). Because mature circulating neutrophils harbor far fewer mtDNA copies per cell than lymphocytes, emergency granulopoiesis in bacterial pneumonia (\texttt{GSE161731}: \texttt{M9} $+3.10$, \texttt{chrM-13} $-1.32$), bacterial septic shock (\texttt{GSE154918}~\cite{GEO_GSE154918}: \texttt{M9} $+3.77$, \texttt{chrM-13} $-0.77$), bacterial sepsis (\texttt{GSE185263}: \texttt{M9} $+2.77$, \texttt{chrM-13} $-1.09$), active tuberculosis (\texttt{GSE107991}: \texttt{M9} $+1.50$, \texttt{chrM-13} $-0.71$), and severe COVID-19 (\texttt{GSE171110}: \texttt{M9} $+2.72$, \texttt{chrM-13} $-0.94$) produces a dramatic tissue-composition artifact that masquerades as direct mtDNA transcriptional suppression.
+    \item \textbf{Pure-Cell Resolution (0\% Neutrophil Bias):} Once restricted to monoculture human cells ($|\mathrm{M9}| \approx 0$), lytic respiratory viruses (\texttt{Calu3\_SARS2}: \texttt{NucOX} $-0.73$, \texttt{chrM-13} $+0.20$, Gap $+0.93$; \texttt{A549\_HPIV3}: \texttt{NucOX} $-0.47$, \texttt{chrM-13} $+0.66$, Gap $+1.13$) and \texttt{HSV-1} (\texttt{NucOX} $-1.19$ to $-2.46$, \texttt{chrM-13} $-0.15$ to $+1.08$, Gap $+2.27$ to $+2.31$) suppress \textit{nuclear-encoded} OXPHOS while sparing or enriching compartmentalized \texttt{chrM} transcripts. Live intracellular bacteria in pure human macrophages (\texttt{GSE81046}~\cite{Nedelec2016}: \textit{Listeria} $166\mathrm{v}166$, \textit{Salmonella} $171\mathrm{v}166$) also suppress Nuclear OXPHOS ($-0.38$, $-0.86$) while sparing \texttt{chrM-13} ($-0.01$, $-0.05$; Gap $+0.37$, $+0.81$), but diverge sharply by surging the antibacterial \texttt{NF-$\kappa$B/Itaconate (M10)} axis ($+2.57$, $+3.28$).
+    \item \textbf{Head-to-Head Pooled Comparison and Initial Genomic Autonomy Split:} Across all 30 viral vs.\ 6 bacterial contrasts, pooled \texttt{chrM-13} ($-0.064$ vs.\ $-0.737$, $r_{\mathrm{rb}}=+0.511$, $p=0.0518$), Warburg ($+0.017$ vs.\ $+0.318$, $p=0.0575$), and \texttt{M10} ($+0.315$ vs.\ $+0.601$, $p=0.0575$) reflect the blood neutrophil/sepsis mixture, whereas \texttt{NucOX} is nearly identical ($-0.151$ vs.\ $-0.201$, $p=0.984$). At the sequence level on the Klein $V_4$ torus, 10 ATP-parasitic viruses separate cleanly from 6 metabolically autonomous bacteria in both CpG O/E ($0.558$ vs.\ $1.138$, $p = 0.0110$) and PR2 parity ($59.7\%$ vs.\ $82.1\%$, $p = 0.0225$).
+\end{itemize}
+
+\atlasfigure{fig_H16_virus_vs_bacteria_bioenergetics.png}{Track H14 --- Viral vs.\ Bacterial Bioenergetics and the Blood Neutrophil Confounder Firewall ($19$ GEO Cohorts, $36$ Contrasts). \textbf{A:} Mitonuclear phase plane (\texttt{chrM-13} vs.\ Nuclear OXPHOS) separating pure-cell lytic imbalance from clinical blood collapse. \textbf{B:} Divergent host axes contrasting viral IFN/ER-UPR alarm (\texttt{M8}) against bacterial NF-$\kappa$B/itaconate (\texttt{M10}). \textbf{C:} Blood Neutrophil Shift Firewall proving whole-blood \texttt{chrM-13} tracks granulopoiesis \texttt{M9} ($\rho_S = -0.800$, $p = 3.11\times 10^{-3}$). \textbf{D:} Klein $V_4$ genomic autonomy separation between 10 energy-parasite viruses and 6 autonomous bacteria (CpG O/E $p = 0.0110$).}{fig:H16}
+
+% ============================================================================
+% SECTION 3: TRACK H15 — 12-STAGE ASSEMBLY LINE FORENSICS
+% ============================================================================
+\section{12-Stage Mitochondrial Assembly-Line Forensics and Codon-Wobble Collision (Track H15)}
+\label{sec:h15}
+
+Eliminating whole-blood leukocyte confounding entirely by restricting Track~H15 to \textbf{pure-cell human cultures (0\% neutrophil bias)} annotated with the complete official NCBI GRCh38.p13 gene table ($194,157$ genes across all 19 independent infection cohorts, parsed as 20 GEO matrices counting both the original symbol and NCBI GRCh38.p13 Entrez releases of \texttt{GSE147507}; $13$ active pure-viral epithelial contrasts vs.\ $2$ live pure-bacterial macrophage contrasts), we traced the entire 12-stage mitochondrial central-dogma assembly line against three cytosolic controls and the \texttt{Series16} Ruxolitinib JAK1/2 drug trial (Table~\ref{tab:h15}, Figure~\ref{fig:H17}).
+
+\begin{table}[htbp]
+\centering
+\caption{Track H15: Full 12-Stage Mitochondrial Assembly Line vs.\ 3 Cytosolic Controls in Pure-Cell Human Cultures (0\% Neutrophil Bias; Median $\log_2\mathrm{FC}$ and Down:Up Counts).}
+\label{tab:h15}
+\fittable{%
+\footnotesize
+\begin{tabular}{l r r r r}
+\toprule
+\textbf{Assembly-Line Stage / Control} & \textbf{Pure Viral ($n=13$, dn:up)} & \textbf{Pure Bact ($n=2$, dn:up)} & \textbf{Airway Swabs} & \textbf{Ruxolitinib $\Delta$} \\
+\midrule
+\textbf{01. mtDNA Repl/Nucleoid} & $-0.190$ ($10:3$) & $-0.398$ ($2:0$) & $+0.051$ & $+0.057$ \\
+\textbf{02. mtDNA Transcr (\texttt{POLRMT})} & $-0.208$ ($11:2$) & $-0.662$ ($2:0$) & $-0.216$ & $+0.101$ \\
+\textbf{03. \texttt{chrM} 12 H-mRNAs ($+$)} & $-0.136$ ($7:5$) & $-0.033$ ($2:0$) & $-0.039$ & n/a \\
+\textbf{04. \texttt{chrM} \texttt{ND6} L-mRNA ($-$)} & $-0.104$ ($7:5$) & $-0.042$ ($2:0$) & $-0.062$ & n/a \\
+\textbf{05. \texttt{chrM} rRNA/tRNA} & $-0.195$ ($10:3$) & $+0.005$ ($1:1$) & $-0.769$ & $-0.138$ \\
+\textbf{06. mtRNA Proc/PolyA} & $-0.184$ ($12:1$) & $-0.458$ ($2:0$) & $-0.090$ & $+0.100$ \\
+\textbf{07. mtRNA Degradosome} & $-0.093$ ($8:5$) & $-0.174$ ($1:1$) & $-0.057$ & $-0.022$ \\
+\textbf{08. mt-tRNA Mod/Wobble} & $-0.177$ ($11:2$) & $-0.662$ ($2:0$) & $-0.124$ & $+0.139$ \\
+\textbf{09. mt-aaRS (19 Charging)} & $-0.213$ ($12:1$) & $-0.651$ ($2:0$) & $-0.266$ & $+0.056$ \\
+\textbf{10. Mitoribosome (\texttt{MRPL/S})} & $\mathbf{-0.393}$ ($\mathbf{13:0}$) & $-0.607$ ($2:0$) & $-0.443$ & $+0.098$ \\
+\textbf{11. TOM/TIM Import Gate} & $\mathbf{-0.331}$ ($\mathbf{13:0}$) & $-0.435$ ($1:1$) & $-0.110$ & $+0.128$ \\
+\textbf{12. Nuclear OXPHOS (23)} & $\mathbf{-0.494}$ ($\mathbf{13:0}$) & $-0.629$ ($2:0$) & $-0.558$ & $+0.081$ \\
+\midrule
+\textbf{X1. Cyto-aaRS (18 Ctrl)} & $-0.204$ ($8:5$) & $-0.588$ ($2:0$) & $-0.189$ & $+0.125$ \\
+\textbf{X2. Cyto-Ribosome (\texttt{RPL/S})} & $-0.341$ ($11:2$) & $-0.276$ ($2:0$) & $-0.733$ & $+0.004$ \\
+\textbf{X3. Antiviral tRNA-Cleav} & $\mathbf{+0.549}$ ($4:9$) & $+0.550$ ($0:2$) & $+0.660$ & $\mathbf{-0.923}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Three forensic conclusions emerge:
+\begin{enumerate}
+    \item \textbf{Unanimous Downstream Nuclear Chokepoint ($13:0$):} Across all 13 pure-cell active viral contrasts, suppression deepens monotonically along the assembly line and achieves $100\%$ unanimity ($13:0$ downregulated) specifically at Stages~10--12: \textbf{Mitoribosome (\texttt{MRPL/S}, $-0.393$)}, \textbf{TOM/TIM Import Gate ($-0.331$)}, and \textbf{Nuclear OXPHOS ($-0.494$)}, with negligible rescue under Ruxolitinib ($+0.081$ to $+0.128$). At the single-gene level, key JAK-independent nuclear-to-mitochondria gatekeepers collapse strongly in both viruses and bacteria---\texttt{POLRMT} ($-0.74$ virus / $-1.33$ bact; Rux $+0.03$), \texttt{GTPBP3} ($-0.55$ / $-1.39$; Rux $-0.17$), \texttt{TUFM} ($-0.54$ / $-0.60$; Rux $+0.14$), \texttt{ELAC2} ($-0.45$ / $-0.88$; Rux $+0.12$), and \texttt{TIMM23} ($-0.43$ / $-0.14$; Rux $+0.07$)---whereas dsRNA/IFN sensors surge and collapse under Ruxolitinib: \texttt{PNPT1} ($+1.95$ / $+2.25$; Rux $-2.12$), \texttt{EIF2AK2}/PKR ($+1.62$ / $+2.05$; Rux $-1.64$), \texttt{SLFN5} ($+1.59$ / $+1.87$; Rux $-0.97$), and \texttt{ZC3HAV1}/ZAP ($+1.14$ / $+2.66$; Rux $-0.88$).
+    \item \textbf{Honest Anti-Overclaim Inside-\texttt{chrM} Null Controls:} Direct intra-\texttt{chrM} tests find \textit{no} significant steady-state mRNA bias between the single L-strand-templated \texttt{ND6} ($-$) mRNA and the 12 H-strand-templated ($+$) mRNAs (pure viral median $\texttt{ND6} - \texttt{H12} = +0.0867$, $p = 0.388$; all 30 viral $-0.1008$, $p = 0.099$) nor between the 6 incomplete poly-A-completed stop mRNAs and the 7 complete-stop mRNAs (median $-0.0236$, $p = 0.774$). Thus, steady-state viral damage targets the \textit{nuclear-encoded mitochondrial supply chain} (Stages~10--12) rather than selectively degrading \texttt{ND6} or poly-A-stop mRNAs.
+    \item \textbf{Viral--Mitochondrial Codon-Wobble Landscape:} Comparing CDS wobble demand across 10 canonical human viruses against \texttt{chrM} H12 and \texttt{ND6} (Appendix Table~\ref{tab:a2}) exposes a sharp bifurcation between AT-rich wobble-W3/Leu-\texttt{UUA} viruses (\texttt{HPV-16} W3 $74.0\%$, \texttt{UUA} $50.2\%$; \texttt{SARS-CoV-2} W3 $71.8\%$, \texttt{UUA} $27.1\%$; \texttt{HIV-1} W3 $63.7\%$, \texttt{AGA+AGG} $5.24\%$) and GC-rich herpesviruses (\texttt{HCMV} W3 $29.1\%$, \texttt{EBV} $31.9\%$, \texttt{KSHV} $38.9\%$).
+\end{enumerate}
+
+\atlasfigure{fig_H17_central_dogma_bottleneck_forensics.png}{Track H15 --- Full 12-Stage Mitochondrial Assembly-Line Forensics (0\% Neutrophil Bias). \textbf{A:} Monotonic deepening of pure-cell viral suppression peaking at $13:0$ unanimity across Mitoribosomes, TOM/TIM Import, and Nuclear OXPHOS vs.\ 3 cytosolic controls and Ruxolitinib $\Delta$. \textbf{B:} Key molecular gatekeepers separating JAK-independent suppression (\texttt{POLRMT}, \texttt{GTPBP3}, \texttt{TUFM}, \texttt{ELAC2}) from JAK-dependent dsRNA/IFN responders (\texttt{PNPT1}, \texttt{EIF2AK2}, \texttt{SLFN5}) and bacterial \texttt{ACOD1}. \textbf{C:} Inside-\texttt{chrM} null controls (\texttt{ND6$-$H12} $p = 0.388$; \texttt{PolyA6$-$Comp7} $p = 0.774$). \textbf{D:} Viral vs.\ \texttt{chrM} codon-wobble supply--demand collision (\texttt{W3\%} vs.\ rare \texttt{Leu-UUA\%}).}{fig:H17}
+
+% ============================================================================
+% SECTION 4: TRACK H16 — 6-WAY PAN-PATHOGEN SHOWDOWN
+% ============================================================================
+\section{6-Way Pan-Pathogen Pure-Cell Showdown: Three Orthogonal Bioenergetic Modes (Track H16)}
+\label{sec:h16}
+
+Expanding the pure-cell (0\% neutrophil bias) corpus across all \textbf{6 major pathogen families} ($n = 23$ contrasts: \texttt{RNA\_Resp} $n=10$, \texttt{Influenza\_A} $n=4$ including \texttt{GSE89008} HTBE~\cite{Heinz2018}, \texttt{Herpes\_HSV1} $n=3$ from \texttt{GSE124118}~\cite{GEO_GSE124118}/\texttt{GSE100576}~\cite{GEO_GSE100576}, \texttt{Herpes\_HCMV} $n=2$ from \texttt{GSE120890}~\cite{GEO_GSE120890}/\texttt{GSE99454}~\cite{GEO_GSE99454}, \texttt{Herpes\_EBV} $n=2$ from \texttt{GSE125974}~\cite{Wang2019}, and \texttt{Bacteria\_Pure} $n=2$ from \texttt{GSE81046}~\cite{Nedelec2016}) resolves human intracellular infection into \textbf{three orthogonal bioenergetic strategies} (Table~\ref{tab:h16}, Figure~\ref{fig:H18}):
+
+\begin{table}[htbp]
+\centering
+\caption{Track H16: 6-Way Pan-Pathogen Pure-Cell Mitochondrial Assembly-Line and Gatekeeper Showdown (0\% Neutrophil Bias; Median $\log_2\mathrm{FC}$).}
+\label{tab:h16}
+\fittable{%
+\footnotesize
+\begin{tabular}{l r r r r r r}
+\toprule
+\textbf{Stage / Gatekeeper} & \textbf{RNA\_Resp ($10$)} & \textbf{Flu\_A ($4$)} & \textbf{HSV-1 ($3$)} & \textbf{HCMV ($2$)} & \textbf{EBV ($2$)} & \textbf{Bacteria ($2$)} \\
+\midrule
+02. mtDNA Transcr (\texttt{POLRMT}) & $-0.091$ & $-0.128$ & $-1.061$ & $-0.102$ & $\mathbf{+0.762}$ & $-0.662$ \\
+03. \texttt{chrM} 12 H-mRNAs ($+$) & $+0.046$ & $-0.092$ & $\mathbf{+0.979}$ & $-0.413$ & $\mathbf{-1.120}$ & $-0.033$ \\
+04. \texttt{chrM} \texttt{ND6} L-mRNA ($-$) & $-0.058$ & $-0.102$ & $+0.492$ & $-0.377$ & $-1.306$ & $-0.042$ \\
+06. mtRNA Proc/PolyA & $-0.069$ & $-0.130$ & $-0.959$ & $-0.097$ & $\mathbf{+1.212}$ & $-0.458$ \\
+08. mt-tRNA Mod/Wobble & $-0.032$ & $-0.095$ & $-0.880$ & $+0.001$ & $+0.912$ & $-0.662$ \\
+09. mt-aaRS (19 Charging) & $-0.210$ & $-0.166$ & $-0.903$ & $+0.083$ & $+1.302$ & $-0.651$ \\
+10. Mitoribosome (\texttt{MRPL/S}) & $-0.238$ & $-0.156$ & $\mathbf{-1.154}$ & $-0.116$ & $\mathbf{+1.533}$ & $-0.607$ \\
+11. TOM/TIM Import Gate & $-0.188$ & $-0.110$ & $-0.803$ & $-0.098$ & $+0.803$ & $-0.435$ \\
+12. Nuclear OXPHOS (23) & $-0.297$ & $-0.142$ & $\mathbf{-1.294}$ & $-0.203$ & $\mathbf{+1.163}$ & $-0.629$ \\
+X2. Cyto-Ribosome (\texttt{RPL/S}) & $-0.182$ & $-0.076$ & $-1.394$ & $-0.117$ & $-0.388$ & $-0.276$ \\
+\midrule
+\textbf{Mitonuclear Gap ($\Delta_{\mathrm{mt\text{-}nuc}}$)} & $\mathbf{+0.294}$ & $+0.086$ & $\mathbf{+2.273}$ & $-0.210$ & $\mathbf{-2.284}$ & $+0.596$ \\
+\texttt{Gate:PNPT1} & $+2.152$ & $+1.149$ & $-0.898$ & $-0.108$ & $+2.701$ & $+2.252$ \\
+\texttt{Gate:GTPBP3} & $-0.308$ & $-0.461$ & $-1.325$ & $+0.051$ & $+0.710$ & $-1.389$ \\
+\texttt{Gate:SLFN5} & $+1.594$ & $+0.936$ & $-1.296$ & $+0.485$ & $+4.678$ & $+1.869$ \\
+\texttt{Gate:ACOD1} (Itaconate) & $+0.000$ & $+0.233$ & $+0.175$ & $+0.236$ & $+0.001$ & $\mathbf{+7.221}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Mode~A --- Lytic Power-Strip (\texttt{RNA\_Resp}, \texttt{Influenza\_A}, and Extreme \texttt{HSV-1}):} Acute lytic viruses suppress Nuclear OXPHOS ($-0.297$, $-0.142$, $-1.294$), Mitoribosomes ($-0.238$, $-0.156$, $-1.154$), and TOM/TIM import ($-0.188$, $-0.110$, $-0.803$) while sparing compartmentalized \texttt{chrM} mRNAs, peaking in \texttt{HSV-1} (\texttt{chrM} $+0.979$, \texttt{NucOX} $-1.294$, \textbf{Mitonuclear Gap $+2.273$}) where viral host shutoff (\texttt{vhs}) degrades cytosolic mRNAs behind the outer mitochondrial membrane barrier.
+    \item \textbf{Mode~B --- Oncogenic Mitochondrial Overclock (\texttt{EBV}, with Biphasic \texttt{HCMV}):} Transforming \texttt{EBV} B-cell immortalization (\texttt{d2--7} and \texttt{d14--28} LCL) flips every nuclear mitochondrial stage into strong hyper-activation: Nuclear OXPHOS ($+1.163$), Mitoribosomes ($+1.533$), mt-aaRS ($+1.302$), mtRNA Processing ($+1.212$), \texttt{TEFM} ($+1.833$), and \texttt{TUFM} ($+1.334$), while \texttt{chrM} transcripts dilute ($-1.120$ H12, $-1.306$ \texttt{ND6}) under rapid B-cell blast proliferation---yielding an antipodal \textbf{Mitonuclear Gap of $-2.284$}. Exact DP Mann--Whitney testing confirms FDR-significant separation between lytic RNA/Influenza viruses ($n=13$ of $14$ contrasts with direct \texttt{chrM-13} coverage) and persistent herpesviruses (\texttt{HCMV/EBV}, $n=4$) in Mitonuclear Gap ($+0.135$ vs.\ $-1.214$, $r_{\mathrm{rb}}=+0.923$, $p=3.36\times 10^{-3}$, $q_{\mathrm{BH}}=0.0336$), while \texttt{HSV-1} vs.\ \texttt{HCMV/EBV} reaches complete rank separation ($r_{\mathrm{rb}}=\pm 1.000$, $p=0.0571$, $q_{\mathrm{BH}}=0.143$, exact minimum for $n=3$ vs.\ $4$).
+    \item \textbf{Mode~C --- Host Antibacterial Itaconate Brake (\textit{Listeria}/\textit{Salmonella}):} Live intracellular bacteria trigger an exclusive $+7.221\;\log_2\mathrm{FC}$ surge in \texttt{ACOD1} (aconitate decarboxylase~1, synthesizing the Complex~II/SDH-blocking antimicrobial metabolite itaconate~\cite{Mills2018}) versus $+0.000$ across all $21$ pure viral contrasts ($r_{\mathrm{rb}}=-1.000$, exact $p = 7.91\times 10^{-3}$, $q_{\mathrm{BH}}=0.0395$), accompanied by deep suppression of \texttt{POLRMT} ($-1.330$), \texttt{TEFM} ($-1.365$), \texttt{GTPBP3} ($-1.389$), and Nuclear OXPHOS ($-0.629$).
+\end{itemize}
+
+Expanding the RefSeq genomic panel with five additional complete herpesvirus and segmented influenza genomes (Appendix Table~\ref{tab:a2}) shows that $\alpha$-herpesviruses split internally (\texttt{HSV-1} GC $68.3\%$, W3 $16.6\%$; \texttt{HSV-2} GC $70.4\%$, W3 $13.0\%$; versus \texttt{VZV} GC $46.0\%$, W3 $57.7\%$, all preserving high CpG O/E $1.009$--$1.136$), whereas 8-segment Influenza~A (\texttt{H1N1} CpG $0.452$) and Influenza~B (\texttt{Lee40} CpG $0.331$) undergo classic ZAP-driven CpG depletion.
+
+\atlasfigure{fig_H18_pan_pathogen_showdown.png}{Track H16 --- 6-Way Pan-Pathogen Pure-Cell Mitochondrial Showdown (0\% Neutrophil Bias). \textbf{A:} Complete 12-stage assembly-line and 3-control heatmap contrasting lytic RNA/Flu/\texttt{HSV-1}, persistent/oncogenic \texttt{HCMV/EBV}, and live bacteria. \textbf{B:} 21 molecular gatekeepers highlighting \texttt{ACOD1} bacterial exclusivity ($+7.221$, $q_{\mathrm{BH}}=0.0395$). \textbf{C:} Pure-cell mitonuclear phase plane resolving antipodal Mitonuclear Gaps from \texttt{HSV-1} ($+2.273$) to \texttt{EBV} ($-2.284$). \textbf{D:} Expanded 15-virus RefSeq + \texttt{chrM} codon-wobble demand landscape.}{fig:H18}
+
+% ============================================================================
+% SECTION 5: TRACK H17 — WHOLE-CELL 16-ORGANELLE INTERACTOME
+% ============================================================================
+\section{Whole-Cell 16-Organelle Interactome, Unbiased Genome-Wide Discovery, and Codon-Filter Falsification (Track H17)}
+\label{sec:h17}
+
+Purifying the pure-cell corpus by explicitly isolating virus-free IFN-$\beta$ cytokine-stimulation controls (\texttt{Series9:NHBE\_IFNB\_4h/6h/12h}, Track~H0 Check~219) yields \textbf{9 pure-cell cohorts ($n = 22$ strictly drug-free, virus/bacteria-infected contrasts: \texttt{RNA\_Resp} $n=9$, \texttt{Flu\_A} $n=4$, \texttt{HSV-1} $n=3$, \texttt{HCMV} $n=2$, \texttt{EBV} $n=2$, \texttt{Bacteria\_Pure} $n=2$; $12,304$ expressed protein-coding genes)}. Track~H17 maps all \textbf{16 cellular organelles} (\texttt{O01}--\texttt{O16}) and \textbf{4 regulated cell-death programs} (\texttt{D1}--\texttt{D4}) simultaneously (Table~\ref{tab:h17}, Figure~\ref{fig:H19}).
+
+\begin{table}[htbp]
+\centering
+\caption{Track H17: Whole-Cell 16-Organelle and 4-Cell-Death-Program Pan-Pathogen Matrix (Pure-Cell Median $\log_2\mathrm{FC}$, $n = 22$ Drug-Free/IFN-Free-Control Contrasts, Ruxolitinib $\Delta$, and Pan-Pathogen Coupling $\rho_S$ with Nuclear OXPHOS).}
+\label{tab:h17}
+\fittable{%
+\footnotesize
+\begin{tabular}{l r r r r r r r r}
+\toprule
+\textbf{Organelle / Death Program} & \textbf{RNA ($9$)} & \textbf{Flu ($4$)} & \textbf{HSV-1 ($3$)} & \textbf{HCMV ($2$)} & \textbf{EBV ($2$)} & \textbf{Bact ($2$)} & \textbf{Rux $\Delta$} & \textbf{$\rho_S$ OX ($q_{\mathrm{BH}}$)} \\
+\midrule
+01. Mito \texttt{chrM} (13 mRNAs) & $+0.040$ & $-0.129$ & $+0.989$ & $-0.416$ & $-1.137$ & $-0.034$ & n/a & --- \\
+02. Mito Nuc-OXPHOS (23) & $-0.195$ & $-0.142$ & $-1.294$ & $-0.203$ & $+1.163$ & $-0.629$ & $+0.081$ & $1.000$ (ref) \\
+03. Mitoribosome+TOM/TIM & $-0.252$ & $-0.148$ & $-1.133$ & $-0.083$ & $+1.528$ & $-0.583$ & $+0.112$ & $\mathbf{+0.986}$ ($5.4\times 10^{-16}$) \\
+04. ER-Mito MAM / $\mathrm{Ca}^{2+}$ & $-0.072$ & $-0.125$ & $-1.030$ & $-0.090$ & $+0.695$ & $-0.615$ & $+0.087$ & $+0.710$ ($4.6\times 10^{-4}$) \\
+05. ER Folding \& UPR & $-0.029$ & $+0.121$ & $-0.994$ & $-0.189$ & $+1.283$ & $+0.096$ & $+0.005$ & --- \\
+06. Golgi \& COPI/II & $+0.001$ & $-0.053$ & $-1.022$ & $+0.092$ & $+0.799$ & $-0.233$ & $+0.091$ & --- \\
+07. Lysosome \& Autophagy & $-0.052$ & $-0.006$ & $-1.306$ & $+0.045$ & $+0.356$ & $-0.492$ & $+0.074$ & $+0.630$ ($2.5\times 10^{-3}$) \\
+08. Peroxisome (PEX/VLCFA) & $-0.102$ & $-0.186$ & $-1.349$ & $+0.063$ & $+0.910$ & $-0.693$ & $+0.118$ & $+0.644$ ($2.0\times 10^{-3}$) \\
+09. Nuclear Pore (NUP/XPO1) & $-0.106$ & $-0.044$ & $-0.562$ & $-0.074$ & $+0.847$ & $-0.450$ & $+0.126$ & $+0.726$ ($3.3\times 10^{-4}$) \\
+10. Spliceosome \& Export & $-0.117$ & $-0.082$ & $-0.682$ & $+0.096$ & $+0.133$ & $-0.330$ & $+0.097$ & $+0.776$ ($6.5\times 10^{-5}$) \\
+11. Nucleus DNA \& Pol~II & $-0.185$ & $-0.180$ & $-0.973$ & $-0.048$ & $+1.412$ & $-0.782$ & $+0.110$ & $\mathbf{+0.950}$ ($1.0\times 10^{-10}$) \\
+12. Cyto Ribosome (80S) & $-0.172$ & $-0.085$ & $-1.403$ & $-0.114$ & $-0.388$ & $-0.276$ & $+0.006$ & --- \\
+13. Proteasome (26S UPS) & $-0.026$ & $-0.085$ & $-1.367$ & $-0.066$ & $+1.306$ & $-0.135$ & $-0.018$ & $\mathbf{+0.827}$ ($1.0\times 10^{-5}$) \\
+14. Cytoskel \& Mito Rails & $-0.108$ & $-0.143$ & $-0.856$ & $-0.036$ & $+0.969$ & $-0.520$ & $+0.073$ & $+0.807$ ($2.1\times 10^{-5}$) \\
+15. Cell Cycle \& Mitosis & $-0.344$ & $-0.269$ & $-0.832$ & $-0.047$ & $\mathbf{+4.290}$ & $-0.951$ & $+0.126$ & $+0.703$ ($4.9\times 10^{-4}$) \\
+16. Plasma Mem \& Lipids & $-0.096$ & $-0.216$ & $-1.474$ & $+0.177$ & $+1.753$ & $-0.207$ & $+0.047$ & --- \\
+\midrule
+D1. Apoptosis (\texttt{BAX/CASP}) & $+0.101$ & $+0.093$ & $-1.337$ & $+0.148$ & $+0.004$ & $+0.204$ & $-0.119$ & --- \\
+D2. Pyroptosis (\texttt{NLRP3/GSDMD}) & $+0.287$ & $+0.147$ & $-0.808$ & $+0.222$ & $+0.739$ & $\mathbf{+1.149}$ & $-0.316$ & --- \\
+D3. Necroptosis (\texttt{RIPK/MLKL}) & $+0.296$ & $+0.181$ & $-1.336$ & $+0.088$ & $+0.807$ & $+0.574$ & $\mathbf{-0.619}$ & --- \\
+D4. Ferroptosis Axis (\texttt{GPX4}) & $-0.040$ & $-0.075$ & $-1.399$ & $+0.180$ & $+1.177$ & $-0.138$ & $+0.084$ & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Whole-Cell Coupling, Domino Order, and Four Unbiased Genome Scans.}
+Across the $16\times 16$ interactome ($n = 22$ drug-free pure-cell contrasts), Nuclear OXPHOS couples most tightly with \textbf{Mitoribosome+TOM/TIM} ($\rho_S = +0.986$, $q_{\mathrm{BH}} = 5.35\times 10^{-16}$), \textbf{Nucleus DNA \& Pol~II} ($+0.950$, $q = 1.01\times 10^{-10}$), \textbf{26S Proteasome} ($+0.827$), \textbf{Cytoskeleton \& Mito Rails} ($+0.807$), and \textbf{Spliceosome} ($+0.776$). Time-course domino tracking resolves the temporal order of organelle collapse: in \texttt{HSV-1} ($4\mathrm{h}\to 8\mathrm{h}$), Plasma Membrane/Lipids ($-1.47\to -2.68$), 80S Ribosomes ($-1.40\to -2.00$), and Peroxisomes ($-1.35\to -2.15$) fall first while \texttt{chrM} ($+0.99\to -0.15$) and Nuclear Pores ($-0.47\to -1.57$) resist longest; in \texttt{EBV} ($\mathrm{d}2\text{--}7 \to \mathrm{d}14\text{--}28$), \texttt{chrM} drops immediately ($-0.90\to -1.38$) while Cell Cycle/Mitosis ($+4.25\to +4.33$) and Mitoribosome+TOM/TIM ($+1.74\to +1.32$) surge; and in SARS-CoV-2 permissivity (low A549 $\to$ high Calu-3), Cytoskeleton/Mito Rails ($-0.11\to -0.60$) and ER-Mito MAM ($-0.08\to -0.19$) drop earliest. Among the four cell-death axes, Pyroptosis (\texttt{D2}, Rux $-0.316$) and Necroptosis (\texttt{D3}, Rux $-0.619$) are JAK--STAT-driven inflammatory programs, whereas Ferroptosis (\texttt{D4}) tracks mitochondrial polarity.
+
+Running four unbiased scans across all $12,304$ expressed protein-coding genes yields:
+\begin{itemize}
+    \item \textbf{Scan~A (OXPHOS Co-Collapse):} $4,605$ co-collapsing versus $85$ anti-collapsing genes ($q_{\mathrm{BH}} < 0.05$; reflecting broad global co-movement across the \texttt{HSV-1} shutdown vs.\ \texttt{EBV} blast poles as scoped in Section~\ref{sec:discussion}), topped by \texttt{STOML2} (IMM cardiolipin supercomplex scaffold, $\rho_S = +0.979$, $q = 2.33\times 10^{-11}$), \texttt{UROD} (cytosolic 5th heme biosynthesis enzyme, $+0.977$, $q = 2.33\times 10^{-11}$), \texttt{DAD1} ($+0.974$), \texttt{SNRPC} ($+0.974$), \texttt{ATP6V0E2} ($+0.973$), canonical Complex~I subunit \texttt{NDUFA8} ($+0.971$, formally excluded in Track~H18), \texttt{TRAPPC2L} ($+0.971$), and \texttt{PSMC5} ($+0.970$).
+    \item \textbf{Scan~B (Lytic vs.\ Persistent Herpes Antipode):} \texttt{FADS1} ($-0.51$ vs.\ $+2.66$), \texttt{FOXM1} ($-0.38$ vs.\ $+2.41$), \texttt{CENPA} ($-0.72$ vs.\ $+1.84$), \texttt{LMNB2}, \texttt{GNPDA1}, \texttt{PHF19}, \texttt{ICMT}, \texttt{TMEM250}, \texttt{TRIP6}, and \texttt{FASN} ($-0.28$ vs.\ $+1.69$) all achieve complete separation ($r_{\mathrm{rb}} = -1.000$, $p = 4.13\times 10^{-4}$, $q_{\mathrm{BH}} = 0.0381$).
+    \item \textbf{Scan~C (Baseline-Filter Diagnostic):} Standard expression-in-all-cohorts filtering drops zero-baseline inducible genes such as \texttt{ACOD1} (rank \texttt{None}), leaving \texttt{SOCS3} ($+5.99$), \texttt{TNFSF9} ($+5.42$), and \texttt{IL1B} ($+5.40$; exact $p = 8.66\times 10^{-3}$) at the top---directly motivating Track~H18's inducible-safe scanner.
+    \item \textbf{Scan~D (Whole-Cell Ruxolitinib Partition):} Separates $619$ downregulated and $1,154$ upregulated \textbf{JAK-independent direct viral hijack genes} (\texttt{TM4SF4} $-3.20$, \texttt{SPP1} $-2.42$, \texttt{CYBA} $-2.29$, \texttt{SERPINH1} $-2.26$, \texttt{PRDX1} $-2.13$) from $154$ \textbf{JAK--STAT-reversed ISGs} (\texttt{OASL} $+6.76$/Rux $-5.06$, \texttt{IFIT1} $+6.68$/$-5.01$, \texttt{CMPK2} $+5.49$/$-4.76$, \texttt{MX1} $+5.31$/$-4.65$).
+\end{itemize}
+
+\begin{proposition}[Falsification of the Host Organelle Codon-Filter Theory]
+\label{prop:codon_null}
+Testing whether the intrinsic RefSeq CDS codon-usage profiles (\texttt{W3\%}, \texttt{Leu-UUA\%}, \texttt{CpG O/E}) of the 15 nuclear-encoded human organelles predict their viral transcriptomic vulnerability yields a uniform \textbf{null} across all pathogen classes: \texttt{W3\%} vs.\ \texttt{RNA\_Resp} $\rho_S = +0.125$ ($p = 0.657$, $q_{\mathrm{BH}} = 0.936$), \texttt{UUA\%} vs.\ \texttt{RNA\_Resp} $\rho_S = +0.018$ ($p = 0.950$), \texttt{CpG O/E} vs.\ \texttt{RNA\_Resp} $\rho_S = -0.371$ ($p = 0.173$), \texttt{W3\%} vs.\ \texttt{HSV-1} $\rho_S = +0.154$ ($p = 0.585$), and \texttt{W3\%} vs.\ \texttt{EBV} $\rho_S = +0.214$ ($p = 0.443$). Selective organelle collapse is therefore governed by functional metabolic and cofactor coupling rather than passive nuclear organelle codon-usage bias.
+\end{proposition}
+
+\atlasfigure{fig_H19_whole_cell_16organelle_interactome.png}{Track H17 --- Whole-Cell 16-Organelle Interactome and Unbiased 12,304-Gene Discovery (IFN-$\beta$ Controls Excised). \textbf{A:} 16-organelle and 4-death-program pan-pathogen matrix ($n = 22$ drug-free pure-cell contrasts) plus Ruxolitinib $\Delta$. \textbf{B:} $16\times 16$ organelle Spearman interactome (lower: pan-pathogen $n = 22$ drug-free pure-cell contrasts; upper: 78-sample within-series). \textbf{C:} Unbiased whole-genome discovery across $12,304$ protein-coding genes partitioning JAK-independent OXPHOS co-collapse (\texttt{STOML2}/\texttt{UROD}) from Ruxolitinib-reversed ISGs. \textbf{D:} Null organelle codon-filter control across 15 nuclear organelles ($\rho_S = +0.125$, $p = 0.657$).}{fig:H19}
+
+% ============================================================================
+% SECTION 6: TRACK H18 — POWER-SWITCHES, 5-LAYER TORUS & VIROCELL AUTONOMY
+% ============================================================================
+\section{Cellular Power-Switches, 5-Layer Torus Descent, Antiviral Chokepoints, and 4-Axis Virocell Autonomy (Track H18)}
+\label{sec:h18}
+
+Purifying the corpus to strictly drug-free, virus/bacteria-infected pure-cell contrasts ($9$ cohorts, $22$ contrasts after isolating virus-free IFN-$\beta$ controls) and applying our inducible-safe union criterion ($15,616$ protein-coding genes) resolves the master host circuit-breakers driving mitochondrial collapse (Table~\ref{tab:h18_axes}, Figure~\ref{fig:H20}).
+
+\begin{table}[htbp]
+\centering
+\caption{Track H18: Eleven Master Bioenergetic Circuit-Breaker Axes Across All Six Pure-Cell Pathogen Families ($n = 22$ Drug-Free Contrasts), OXPHOS Coupling ($\rho_{\mathrm{OX}}$), and Direct Ruxolitinib JAK1/2 Intervention.}
+\label{tab:h18_axes}
+\fittable{%
+\footnotesize
+\begin{tabular}{l r r r r r r r r}
+\toprule
+\textbf{Master Power-Switch Axis} & \textbf{RNA ($9$)} & \textbf{Flu ($4$)} & \textbf{HSV-1 ($3$)} & \textbf{HCMV ($2$)} & \textbf{EBV ($2$)} & \textbf{Bact ($2$)} & \textbf{$\rho_{\mathrm{OX}}$} & \textbf{Rux $\Delta$} \\
+\midrule
+\textbf{P01. Heme Loop (\texttt{ALAS1..FECH})} & $-0.349$ & $-0.251$ & $-1.476$ & $-0.067$ & $+1.514$ & $-1.012$ & $\mathbf{+0.96}$ & $+0.179$ \\
+\textbf{P02. Mito [Fe--S] Clusters} & $-0.208$ & $-0.166$ & $-1.195$ & $-0.013$ & $+0.964$ & $-0.655$ & $\mathbf{+0.88}$ & $+0.197$ \\
+\textbf{P03. IMM Power Cables (\texttt{MPC/ANT})} & $-0.217$ & $-0.166$ & $-1.241$ & $-0.086$ & $+1.081$ & $-0.469$ & $\mathbf{+0.92}$ & $+0.089$ \\
+P04. \texttt{PGC-1$\alpha$/NRF1} Biogenesis & $+0.007$ & $-0.009$ & $-0.529$ & $+0.100$ & $+0.129$ & $-0.380$ & $+0.37$ & $+0.106$ \\
+P05. \texttt{mTORC1} Anabolic Engine & $-0.156$ & $-0.141$ & $-1.576$ & $+0.033$ & $+0.220$ & $-0.484$ & $+0.84$ & $+0.099$ \\
+P06. \texttt{AMPK/REDD1} Crisis Brake & $-0.079$ & $-0.200$ & $-1.231$ & $-0.110$ & $+0.083$ & $-0.678$ & $+0.42$ & $+0.175$ \\
+P07. \texttt{MYC/E2F/FOXM1} Biomass & $-0.229$ & $-0.203$ & $-1.161$ & $+0.344$ & $\mathbf{+2.370}$ & $-0.704$ & $+0.71$ & $+0.120$ \\
+P08. \texttt{HIF-1$\alpha$/PDK} Warburg Gate & $+0.037$ & $+0.007$ & $-1.323$ & $-0.345$ & $+0.685$ & $-0.051$ & $+0.38$ & $-0.075$ \\
+\textbf{P09a. \texttt{PARP9--14/CD38} NAD$^+$ Drain} & $\mathbf{+2.125}$ & $+1.265$ & $-1.833$ & $+0.260$ & $+1.937$ & $+2.029$ & $+0.15$ & $\mathbf{-2.623}$ \\
+P09b. \texttt{NMNAT/SIRT3} NAD$^+$ Shield & $-0.180$ & $-0.201$ & $-1.200$ & $-0.048$ & $+0.388$ & $-1.001$ & $+0.44$ & $+0.049$ \\
+P10. \texttt{ISR/PKR/ATF4} Brake & $+0.158$ & $+0.091$ & $-1.770$ & $-0.176$ & $+1.025$ & $-0.044$ & $+0.42$ & $+0.265$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{The 8-Enzyme Heme Loop, Dual-Hit PARP Falsification, and Inducible-Safe Discovery}
+Three discoveries stand out from Track~H18:
+\begin{enumerate}
+    \item \textbf{Direct Wet-Lab Falsification of PARP-Only NAD$^+$ Shutdown:} A prominent hypothesis attributes viral mitochondrial collapse to IFN-induced \texttt{PARP9--14}/\texttt{CD38} NAD$^+$ depletion. In \texttt{Series16}, Ruxolitinib obliterates \texttt{P09a} (\texttt{PARP9--14/CD38}) by $\mathbf{-2.623\;\log_2\mathrm{FC}}$ (down from $+2.48$), yet fails to rescue \texttt{P01} Heme ($-0.88$, Rux $+0.179$), \texttt{P02} [Fe--S] ($-0.32$, Rux $+0.197$), \texttt{P03} IMM Power Cables ($-0.48$, Rux $+0.089$), or Nuclear OXPHOS ($+0.081$). Thus, SARS-CoV-2 deploys a \textbf{dual-hit architecture}: an IFN/JAK-driven NAD$^+$ drain superimposed on a deeper, \textbf{JAK-independent collapse of the heme, [Fe--S], and IMM carrier cofactor core}.
+    \item \textbf{Unanimous Collapse of the 8-Enzyme Mito$\to$Cytosol$\to$Mito Heme Loop:} Every single enzyme of human heme biosynthesis co-collapses significantly with OXPHOS (Appendix Table~\ref{tab:a3}): \texttt{UROD} ($\rho = +0.98$, $q = 4.26\times 10^{-14}$), \texttt{UROS} ($+0.86$, $q = 7.46\times 10^{-7}$), \texttt{ALAD} ($+0.73$), \texttt{FECH} ($+0.69$), \texttt{ALAS1} ($+0.57$), \texttt{CPOX} ($+0.56$), \texttt{PPOX} ($+0.56$), and \texttt{HMBS} ($+0.46$), tightly synchronized with IMM cardiolipin scaffold \texttt{STOML2} ($+0.98$, $q = 4.26\times 10^{-14}$), ER-MAM ligase \texttt{RNF5} ($+0.95$), frataxin \texttt{FXN} ($+0.86$), pyruvate carriers \texttt{MPC2/1} ($+0.79$/$+0.58$), and citrate exporter \texttt{SLC25A1} ($+0.75$). Crucially, this suppression is not merely a cross-cohort rank artifact driven by \texttt{HSV-1}/\texttt{EBV}: within single-cohort SARS-CoV-2 (\texttt{Series16}) alone, \texttt{ALAD} ($-1.22$), \texttt{UROS} ($-1.51$), \texttt{UROD} ($-0.64$), \texttt{FECH} ($-1.63$), \texttt{STOML2} ($-0.84$), \texttt{FXN} ($-1.44$), and \texttt{SLC25A1} ($-1.41$) all drop deeply without JAK rescue. Because ETC Complexes~II, III, and IV require both heme and [Fe--S] prosthetic groups, collapsing the shared cytosolic--mitochondrial cofactor loop strips the respiratory chain of its electron-transfer hardware.
+    \item \textbf{Inducible-Safe Genome-Wide Rankings ($15,616$ Genes):} Strictly excluding all canonical OXPHOS, mitoribosome, and mitochondrial RNA-machinery subunits places the IMM cardiolipin supercomplex scaffold \texttt{STOML2} at rank~\#1 ($+0.979$, $q = 4.36\times 10^{-11}$, JAK-independent) and the strictly cytosolic heme enzyme \texttt{UROD} at rank~\#2 overall (\#1 strictly cytosolic switch, $+0.977$, $q = 4.36\times 10^{-11}$, JAK-independent), followed by \texttt{DAD1} (\#3, $+0.974$), \texttt{SNRPC} (\#4, $+0.974$), \texttt{ATP6V0E2} (\#5, $+0.973$), \texttt{TRAPPC2L} (\#6, $+0.971$), and \texttt{PSMC5} (\#7, $+0.970$; Appendix Table~\ref{tab:a4}). Simultaneously, the inducible-safe virus-vs-bacteria scan recovers \texttt{ACOD1} at \textbf{true genome-wide rank~\#2} ($+0.00$ virus vs.\ $+7.22$ bacterial macrophage, $\Delta = +7.22$, $r_{\mathrm{rb}}=-1.000$, exact $p = 8.66\times 10^{-3}$), behind only \texttt{SLAMF1} ($+7.98$) and ahead of \texttt{CCR7} ($+7.22$).
+\end{enumerate}
+
+\subsection{Closed 5-Layer Cellular Torus Descent and 12 Host-Directed Antiviral Chokepoints}
+Applying Definition~\ref{def:torus5} and Remark~\ref{rem:internal} across all six pathogen families and Ruxolitinib (Table~\ref{tab:h18_torus}, Figure~\ref{fig:H21}) separates each pathogen's \textbf{maximal internal rupture boundary ($k \le 4$)} from its net closing return gradient $D_{5\to 1}$ ($\sum D_{k\to k+1} \equiv 0$): \texttt{RNA\_Resp} plunges sharpest at the internal cofactor interface $D_{3\to 4} = -0.26$ ($L_3=+0.03 \to L_4=-0.23$, return $D_{5\to 1}=+0.17$, $\texttt{chrM}-L_5 = +0.25$); \texttt{Influenza\_A}, \texttt{HSV-1}, and \texttt{HCMV} break internally at $D_{2\to 3}$ ($-0.11$, $-0.91$, and $-0.12$, reflecting nuclear-to-cytosol host shutoff, with \texttt{HSV-1} reaching a $+2.33$ $\texttt{chrM}-L_5$ cliff); \texttt{EBV} surges positively at $D_{3\to 4} = +0.74$ ($-2.25$ $\texttt{chrM}-L_5$ inversion); and \texttt{Bacteria} plunge negatively at $D_{3\to 4} = -0.62$ into the cofactor bridge.
+
+Mapping 12 clinically actionable host-directed antiviral chokepoints across layers $L_1$--$L_5$ (Figure~\ref{fig:H21}C) connects membrane lipid/entry targets (\texttt{FASN}, \texttt{ATP6V1A}, \texttt{SLC25A1} $\rho=+0.75$), nuclear export and nucleotide gates (\texttt{XPO1}, \texttt{DHODH} $\rho=+0.72$ / Rux $+0.68$, \texttt{IMPDH2}, \texttt{CMPK2} $+3.91$ to $+5.03$ / Rux $-4.76$), cytosolic translation brakes (\texttt{SLFN5}, \texttt{EIF2AK2}), and the $L_4$ ER-MAM/heme nexus (\texttt{RNF5} $\rho=+0.95$, \texttt{UROD} $+0.98$, \texttt{HMOX1} $+0.66$).
+
+\begin{table}[htbp]
+\centering
+\caption{Track H18: Closed 5-Layer Cellular Torus ($\mathbb{Z}/5\mathbb{Z}$) Profiles, Maximal Internal Rupture Boundary ($k \le 4$), and Closing Return Gradient $D_{5\to 1}$ ($\sum_{k=1}^5 D_{k\to k+1} \equiv 0$) Across Six Pathogen Families and Ruxolitinib.}
+\label{tab:h18_torus}
+\fittable{%
+\footnotesize
+\begin{tabular}{l r r r r r r r l r}
+\toprule
+\textbf{Pathogen / Drug} & \textbf{$L_1$ Mem} & \textbf{$L_2$ Nuc} & \textbf{$L_3$ Cyto} & \textbf{$L_4$ Cofact} & \textbf{$L_5$ OX} & \textbf{$D_{4\to 5}$} & \textbf{$D_{5\to 1}$} & \textbf{Max Internal Edge ($k\le 4$)} & \textbf{$\texttt{chrM}-L_5$} \\
+\midrule
+\textbf{RNA\_Resp} & $-0.03$ & $-0.14$ & $+0.03$ & $-0.23$ & $-0.21$ & $+0.03$ & $+0.17$ & $D_{3\to 4}$ ($-0.26$) & $+0.25$ \\
+\textbf{Flu\_A} & $-0.08$ & $-0.03$ & $-0.14$ & $-0.23$ & $-0.15$ & $+0.07$ & $+0.07$ & $D_{2\to 3}$ ($-0.11$) & $+0.02$ \\
+\textbf{HSV-1} & $-1.11$ & $-0.38$ & $-1.29$ & $-1.07$ & $-1.34$ & $-0.27$ & $+0.23$ & $D_{2\to 3}$ ($-0.91$) & $\mathbf{+2.33}$ \\
+\textbf{HCMV} & $+0.18$ & $+0.07$ & $-0.05$ & $-0.10$ & $-0.18$ & $-0.09$ & $+0.36$ & $D_{2\to 3}$ ($-0.12$) & $-0.23$ \\
+\textbf{EBV} & $+1.80$ & $+1.08$ & $+0.79$ & $+1.53$ & $+1.11$ & $-0.42$ & $+0.69$ & $D_{3\to 4}$ ($+0.74$) & $\mathbf{-2.25}$ \\
+\textbf{Bacteria} & $-0.42$ & $-0.74$ & $-0.22$ & $-0.85$ & $-0.60$ & $+0.25$ & $+0.18$ & $D_{3\to 4}$ ($-0.62$) & $+0.57$ \\
+\textbf{RuxDelta} & $+0.12$ & $+0.19$ & $+0.09$ & $+0.23$ & $+0.08$ & $-0.14$ & $+0.04$ & $D_{4\to 5}$ ($-0.14$) & n/a \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{4-Axis Quantitative Biological Autonomy Spectrum (``Are Viruses Alive?'')}
+Quantifying 25 complete genomes across six biological classes on four zero-parameter physical axes---complete hardware autonomy pillars (ATP synthase / Ribosome / complete tRNA set / complete aaRS set / self-encoded Polymerase), genome length, CpG O/E, and Klein PR2 parity (Table~\ref{tab:h18_autonomy}, Figure~\ref{fig:H20}D)---replaces the philosophical binary ``alive vs.\ dead'' debate with an exact geometric manifold consistent with the virocell paradigm~\cite{Forterre2016}. Even the $1.18\;\mathrm{Mb}$ giant dsDNA \textit{Acanthamoeba polyphaga mimivirus} (which carries partial auxiliary translation genes---6 tRNAs and 4 aaRS---but zero ATP machinery, zero ribosomes, and no complete 20-aa translation suite) retains only $1/5$ complete autonomy pillars, sitting strictly below endosymbiont mtDNA ($3/5$) and both free-living and intracellular \textit{Rickettsia} bacteria ($5/5$). Among small viral genomes ($<30\;\mathrm{kb}$, $n = 9$: respiratory/hepatic RNA viruses, retroviruses, and small nuclear DNA viruses \texttt{HBV} and \texttt{HPV-16/18}), papillomaviruses (\texttt{HPV-16/18}) lack even a self-encoded polymerase ($0/5$ pillars, Track~H0 Check~220), giving $0\text{--}1/5$ pillars across the class. On the Klein $V_4$ sequence plane, exact DP Mann--Whitney tests reveal a \textbf{double genome-scale bifurcation}: small viral genomes ($<30\;\mathrm{kb}$, $n=9$, median CpG $0.452$, PR2 $58.1\%$) separate cleanly from both autonomous bacteria ($n=6$: CpG $1.138$, $r_{\mathrm{rb}}=+0.963$, $p=7.99\times 10^{-4}$; PR2 $82.1\%$, $r_{\mathrm{rb}}=+1.000$, $p=4.00\times 10^{-4}$) \textit{and} large nuclear dsDNA herpesviruses ($>120\;\mathrm{kb}$, $n=6$: CpG $1.034$, $p=7.99\times 10^{-4}$; PR2 $83.8\%$, $p=4.00\times 10^{-4}$). Thus, all viruses share universal energetic parasitism ($0\text{--}1/5$ complete hardware pillars), while their genomic torus geometry splits sharply between compact ($<30\;\mathrm{kb}$) RNA/retro/small-DNA genomes and large ($>120\;\mathrm{kb}$) nuclear dsDNA herpesviruses.
+
+\begin{table}[htbp]
+\centering
+\caption{Track H18: 4-Axis Zero-Parameter Biological Autonomy Spectrum Across 25 Genomes (Autonomous Bacteria, Intracellular \textit{Rickettsia}, Endosymbiont mtDNA, Giant dsDNA Virus, Large Nuclear Herpesviruses $>120\;\mathrm{kb}$, and Small Viral Genomes $<30\;\mathrm{kb}$).}
+\label{tab:h18_autonomy}
+\fittable{%
+\footnotesize
+\begin{tabular}{l r c r r r}
+\toprule
+\textbf{Biological Class} & \textbf{$n$} & \textbf{Complete Pillars$^{\dagger}$} & \textbf{Med Len (bp)} & \textbf{Med CpG O/E} & \textbf{Med PR2-ok (\%)} \\
+\midrule
+\textbf{Autonomous\_Bacteria} & $5$ & $\mathbf{5/5}$ & $100,000^{\ast}$ & $1.161$ & $85.0\%$ \\
+\textbf{Intracell\_Rickettsia} & $1$ & $\mathbf{5/5}$ & $100,000^{\ast}$ & $0.727$ & $79.2\%$ \\
+\textbf{Endosymbiont\_mtDNA} & $3$ & $\mathbf{3/5}$ & $69,034$ & $0.771$ & $98.7\%$ \\
+\textbf{Giant\_dsDNA\_Virus} & $1$ & $\mathbf{1/5}$ & $1,181,549$ & $0.774$ & $99.2\%$ \\
+\textbf{Nuclear\_dsDNA\_Herpes} ($>120\;\mathrm{kb}$) & $6$ & $\mathbf{1/5}$ & $153,448$ & $1.034$ & $83.8\%$ \\
+\textbf{Small\_Viral\_Genomes} ($<30\;\mathrm{kb}$) & $9$ & $\mathbf{0\text{--}1/5}$ & $9,181$ & $0.452$ & $58.1\%$ \\
+\bottomrule
+\end{tabular}}
+\par\vspace{0.25em}\parbox{\textwidth}{\scriptsize $^{\ast}$Audited on standardized $100\;\mathrm{kb}$ RefSeq genomic slices matching Part~I Track~H8. $^{\dagger}$Complete autonomous suites (ATP synthase, ribosomes, complete tRNA set, complete aaRS set, self-encoded polymerase); \textit{Mimivirus} encodes partial auxiliary translation genes (6 tRNAs, 4 aaRS) without ribosomes or ATP machinery, while \texttt{HPV-16/18} encode $0/5$ pillars. Exact DP Mann--Whitney double bifurcation separating small viral genomes ($<30\;\mathrm{kb}$, combining RNA, retro, and small nuclear DNA viruses \texttt{HBV}/\texttt{HPV}) from both autonomous bacteria and large herpesviruses ($>120\;\mathrm{kb}$): $p = 4.00\times 10^{-4}$ (PR2) and $p = 7.99\times 10^{-4}$ (CpG O/E).}
+\end{table}
+
+\atlasfigure{fig_H20_power_switch_and_autonomy.png}{Track H18 --- Cellular Power-Switch Forensics and 4-Axis Biological Autonomy Spectrum ($22$ Drug-Free Pure-Cell Contrasts, $15,616$ Inducible-Safe Genes). \textbf{A:} Eleven master bioenergetic circuit-breaker axes across all 6 pathogen families (including \texttt{Bacteria\_Pure}) and Ruxolitinib $\Delta$. \textbf{B:} Complete 8-enzyme Mito$\to$Cytosol$\to$Mito heme loop, [Fe--S] clusters, \texttt{STOML2}/\texttt{RNF5}, and IMM power cables ranked by pan-pathogen $\rho_S$ with Nuclear OXPHOS. \textbf{C:} Dual-hit \texttt{Series16} decomposition separating JAK-reversed \texttt{PARP9--14/CD38} NAD$^+$ drain from JAK-independent Heme/[Fe--S] collapse. \textbf{D:} 4-axis quantitative virocell autonomy spectrum separating bacteria ($5/5$), endosymbiont mtDNA ($3/5$), large herpesviruses/giant virus ($1/5$), and small viral genomes $<30\;\mathrm{kb}$ ($0\text{--}1/5$).}{fig:H20}
+
+\atlasfigure{fig_H21_cellular_torus_and_antivirals.png}{Track H18 --- Closed 5-Layer Cellular Torus Descent ($\mathbb{Z}/5\mathbb{Z}$) and Host-Directed Antiviral Chokepoints. \textbf{A:} Concentric $L_1$--$L_5$ profiles across all 6 pathogen families and Ruxolitinib. \textbf{B:} Cyclic boundary-accounting descent operator $D_{k\to k+1}$ ($\sum D \equiv 0$, internal \texttt{RNA\_Resp} drop $D_{3\to 4} = -0.26$) and $\texttt{chrM}-L_5$ cliffs. \textbf{C:} Twelve clinically actionable host-directed antiviral chokepoints spanning layers $L_1$--$L_5$. \textbf{D:} Top-12 non-canonical-OXPHOS/MRP/mtRNA master switches led by \texttt{STOML2} ($\rho = +0.979$) and strictly cytosolic \texttt{UROD} ($\rho = +0.977$), plus inducible-safe \texttt{ACOD1} genome-wide rank~\#2 ($\Delta = +7.22$, $p = 8.66\times 10^{-3}$).}{fig:H21}
+
+% ============================================================================
+% SECTION 7: TRACK H19 — VIRUS-FREE CAUSAL PERTURBATION & PHENOCOPY
+% ============================================================================
+\clearpage
+\section{Virus-Free Causal Perturbation and Phenocopy Validation (Track H19)}
+\label{sec:h19}
+
+Transcriptomic co-collapse across infection cohorts cannot by itself distinguish whether heme/import suppression is a \textit{causal driver} or a passive bystander of viral shutdown. Track~H19 executes the decisive causal stress test by auditing \textbf{4 independent virus-free human NCBI GRCh38.p13 GEO perturbation cohorts ($9$ matched contrasts)} spanning endogenous heme synthesis blockade (\texttt{GSE192760}~\cite{GEO_GSE192760}: \texttt{GSTZ1-KO} accumulating the ALAD inhibitor succinylacetone), selective \texttt{POLRMT} mtDNA transcription inhibition (\texttt{GSE213976}~\cite{GEO_GSE213976}, testing the selective \texttt{POLRMT} inhibitor \texttt{IMT1}~\cite{Bonekamp2020}), the canonical HeLa 4-drug mitochondrial stress panel (\texttt{GSE84631}~\cite{Quiros2017}: Doxycycline mitoribosome block, Actinonin mtRNA/mitoribosome stress, \texttt{MitoBloCK6} TIM/Mia40 import block, and \texttt{FCCP} protonophore uncoupling), and \texttt{de novo} pyrimidine/mtDNA depletion (\texttt{GSE161733}~\cite{GEO_GSE161733}: \texttt{siCAD}, \texttt{ddC} POLG block, and \texttt{siCAD+ddC}; Tables~\ref{tab:h19_resp}--\ref{tab:h19_pheno}, Figure~\ref{fig:H22}).
+
+\begin{table}[htbp]
+\centering
+\caption{Track H19: Virus-Free Human Causal Perturbations Across Bioenergetic Axes and Retrograde Markers (Median $\log_2\mathrm{FC}$ vs.\ Vehicle/Control across 4 NCBI GRCh38.p13 GEO Cohorts).}
+\label{tab:h19_resp}
+\fittable{%
+\footnotesize
+\begin{tabular}{l r r r r r r r r r r}
+\toprule
+\textbf{Virus-Free Perturbation ($n$)} & \textbf{\texttt{chrM-13}} & \textbf{NucOX} & \textbf{P01 Heme} & \textbf{P02 Fe-S} & \textbf{P08 HIF} & \textbf{P09a PARP} & \textbf{P10 ISR} & \textbf{\texttt{ALAS1}} & \textbf{\texttt{UROD}} & \textbf{\texttt{ATF4}} \\
+\midrule
+\textbf{GSE192760: GSTZ1-KO/Succinylac.} (3v3) & $-0.56$ & $\mathbf{-0.38}$ & $-0.36$ & $-0.31$ & $+1.05$ & $+0.25$ & $-0.02$ & $+0.00$ & $-0.63$ & $-0.77$ \\
+\textbf{GSE213976: IMT1 POLRMT Block} (3v1) & $+0.04$ & $+0.17$ & $+0.15$ & $+0.14$ & $+0.20$ & $+0.20$ & $+0.05$ & $+0.14$ & $+0.23$ & $+0.12$ \\
+\textbf{GSE84631: Doxycycline Mitorib.} (1v2) & $-0.76$ & $-0.03$ & $+0.10$ & $+0.09$ & $+0.14$ & $-0.16$ & $+0.89$ & $+0.05$ & $+0.00$ & $+1.08$ \\
+\textbf{GSE84631: Actinonin mtRNA} (2v2) & $-0.05$ & $-0.19$ & $+0.17$ & $+0.13$ & $-0.20$ & $-0.15$ & $+1.52$ & $+0.16$ & $-0.10$ & $+1.12$ \\
+\textbf{GSE84631: MitoBloCK6 Import} (2v2) & $+0.15$ & $-0.06$ & $-0.10$ & $-0.27$ & $-0.00$ & $-0.09$ & $+0.27$ & $\mathbf{+0.66}$ & $-0.09$ & $+0.11$ \\
+\textbf{GSE84631: FCCP Uncoupler} (2v2) & $-1.04$ & $-0.14$ & $+0.22$ & $+0.15$ & $-0.26$ & $-0.09$ & $+0.73$ & $+0.20$ & $-0.10$ & $+0.73$ \\
+\textbf{GSE161733: siCAD Pyrimidine KD} (3v3) & $+0.08$ & $+0.04$ & $+0.07$ & $+0.09$ & $+0.12$ & $-0.02$ & $-0.02$ & $-0.14$ & $+0.14$ & $-0.32$ \\
+\textbf{GSE161733: ddC POLG mtDNA} (3v3) & $\mathbf{-2.36}$ & $-0.08$ & $-0.37$ & $-0.09$ & $+0.20$ & $-0.35$ & $-0.13$ & $-0.08$ & $-0.69$ & $+0.81$ \\
+\textbf{GSE161733: siCAD + ddC Double} (3v3) & $\mathbf{-2.52}$ & $-0.13$ & $-0.24$ & $-0.04$ & $+0.28$ & $-0.33$ & $-0.04$ & $+0.09$ & $-0.52$ & $+0.83$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Track H19: IFN-Free 10-Axis Causal Phenocopy Cosine Similarity ($\cos_{\mathrm{10ax}}$, Eq.~\eqref{eq:phenocopy}), Leave-\texttt{P08}-Out 9-Axis Sensitivity ($\cos_{\mathrm{9ax,-P08}}$), and Exact 10-Axis Sign Agreement Between Nine Virus-Free Human Perturbations and All Six Pure-Cell Pathogen Families.}
+\label{tab:h19_pheno}
+\fittable{%
+\footnotesize
+\begin{tabular}{l r r r r r r c}
+\toprule
+\textbf{Virus-Free Human Perturbation} & \textbf{RNA\_Resp} & \textbf{Flu\_A} & \textbf{HSV-1} & \textbf{HCMV} & \textbf{EBV} & \textbf{Bacteria} & \textbf{RNA 9-ax / Signs} \\
+\midrule
+\textbf{GSE84631: MitoBloCK6 (TIM/Mia40 Import)} & $\mathbf{+0.60}$ & $\mathbf{+0.61}$ & $\mathbf{+0.40}$ & $-0.45$ & $-0.44$ & $\mathbf{+0.62}$ & $\mathbf{+0.60}$ ($8/10$) \\
+\textbf{GSE192760: GSTZ1-KO / Succinylacetone} & $\mathbf{+0.52}$ & $\mathbf{+0.45}$ & $+0.13$ & $-0.53$ & $-0.21$ & $\mathbf{+0.40}$ & $\mathbf{+0.86}$ ($\mathbf{9/10}^{\ast}$) \\
+\textbf{GSE161733: ddC (POLG mtDNA Depletion)} & $\mathbf{+0.45}$ & $+0.26$ & $+0.16$ & $-0.10$ & $-0.46$ & $+0.30$ & $+0.46$ ($7/10$) \\
+\textbf{GSE161733: siCAD + ddC Double Hit} & $+0.35$ & $+0.12$ & $-0.07$ & $-0.46$ & $-0.31$ & $+0.08$ & $+0.38$ ($7/10$) \\
+GSE84631: Doxycycline (Mitoribosome) & $+0.11$ & $-0.02$ & $-0.58$ & $-0.29$ & $+0.48$ & $-0.24$ & $+0.10$ ($5/10$) \\
+GSE84631: Actinonin (mtRNA Quality Control) & $+0.11$ & $+0.01$ & $-0.47$ & $-0.18$ & $+0.39$ & $-0.19$ & $+0.12$ ($3/10$) \\
+GSE84631: FCCP (Protonophore Uncoupler) & $-0.23$ & $-0.33$ & $-0.63$ & $+0.15$ & $+0.60$ & $-0.51$ & $-0.23$ ($3/10$) \\
+\textbf{GSE161733: siCAD (Pyrimidine KD Only)} & $\mathbf{-0.61}$ & $\mathbf{-0.63}$ & $\mathbf{-0.66}$ & $-0.31$ & $+0.42$ & $\mathbf{-0.59}$ & $-0.69$ ($\mathbf{1/10}^{\ast}$) \\
+\textbf{GSE213976: IMT1 (Acute POLRMT Block)} & $\mathbf{-0.71}$ & $\mathbf{-0.73}$ & $\mathbf{-0.90}$ & $-0.19$ & $\mathbf{+0.83}$ & $\mathbf{-0.76}$ & $-0.85$ ($3/10$) \\
+\bottomrule
+\end{tabular}}
+\par\vspace{0.25em}\parbox{\textwidth}{\scriptsize $^{\ast}$Exact two-sided binomial sign-agreement $p = 0.0215$ for $9/10$ (\texttt{GSTZ1-KO} alignment) and $1/10$ (\texttt{siCAD} anti-alignment).}
+\end{table}
+
+The 10-axis IFN-free phenocopy matrix and 9-axis sensitivity check yield sharp causal discrimination:
+\begin{enumerate}
+    \item \textbf{Mitochondrial Import Blockade and Endogenous Heme Blockade Causally Phenocopy Lytic Infection:} Blocking mitochondrial protein import (\texttt{MitoBloCK6}) preserves \texttt{chrM} ($+0.15$), suppresses [Fe--S] ($-0.27$) and Heme ($-0.10$), triggers classic \texttt{ALAS1} heme-starvation feedback ($+0.66$), and yields the \textbf{broadest 10-axis lytic phenocopy} across \texttt{Bacteria} ($+0.62$), \texttt{Flu\_A} ($+0.61$), \texttt{RNA\_Resp} ($+0.60$, 9-axis $+0.60$, $8/10$ signs), and \texttt{HSV-1} ($+0.40$) while anti-correlating with \texttt{HCMV} ($-0.45$) and \texttt{EBV} ($-0.44$); notably, because cosine similarity is scale-invariant, \texttt{MitoBloCK6} reproduces the lytic \textit{directional} profile at milder absolute \texttt{NucOX} amplitude ($-0.06$). Conversely, endogenous succinylacetone accumulation via \texttt{GSTZ1-KO} (a tyrosine-catabolism knockout that also accumulates fumarylacetoacetate alongside the ALAD inhibitor succinylacetone) produces deep absolute collapse of \texttt{NucOX} ($-0.38$), \texttt{P01 Heme} ($-0.36$, \texttt{UROD} $-0.63$), and \texttt{P02 [Fe-S]} ($-0.31$) with a strong \texttt{P08 HIF/Warburg} surge ($+1.05$): its 10-axis cosine with \texttt{RNA\_Resp} is $+0.52$ (diluted by the dominant \texttt{P08} norm), and removing \texttt{P08} elevates the 9-axis cosine to $\mathbf{+0.86}$ with $\mathbf{9/10}$ directional sign agreement (exact binomial $p = 0.0215$). Severe \texttt{ddC} mtDNA depletion (\texttt{chrM-13} $-2.36$, \texttt{UROD} $-0.69$) yields a secondary positive \texttt{RNA\_Resp} phenocopy ($+0.45$, $7/10$ signs).
+    \item \textbf{Clean Falsification of Standalone Pyrimidine Knockdown and Acute Sub-Depleting \texttt{POLRMT} Exposure:} \texttt{siCAD} pyrimidine knockdown alone fails completely as a lytic mimic ($\cos_{\mathrm{10ax}} = -0.61$ to $-0.66$, $1/10$ signs vs.\ \texttt{RNA\_Resp}, $p = 0.0215$). Acute \texttt{IMT1} exposure in \texttt{GSE213976} (\texttt{3v1}) leaves steady-state \texttt{chrM-13} undepleted ($+0.04$) while triggering compensatory nuclear mitochondrial biogenesis (\texttt{NucOX} $+0.17$, \texttt{Heme} $+0.15$, \texttt{Fe-S} $+0.14$, \texttt{UROD} $+0.23$), yielding a strongly negative phenocopy of all lytic pathogens (\texttt{RNA\_Resp} $-0.71$, 9-axis $-0.85$; \texttt{HSV-1} $-0.90$) and aligning instead with \texttt{EBV} ($+0.83$). This cleanly falsifies \textit{acute sub-depleting} \texttt{POLRMT} blockade as a standalone lytic mimic (whereas chronic mtDNA transcript depletion via \texttt{ddC} produces a distinct secondary phenocopy at $+0.45$). Meanwhile, \texttt{Doxycycline}, \texttt{Actinonin}, and \texttt{FCCP} trigger strong \texttt{ATF4}/\texttt{P10 ISR} stress ($+0.73$ to $+1.52$) aligning weakly with \texttt{EBV} ($+0.39$ to $+0.60$) rather than acute lytic viruses.
+\end{enumerate}
+
+\atlasfigure{fig_H22_causal_perturbation_phenocopy.png}{Track H19 --- Virus-Free Causal Perturbation and Phenocopy Validation ($4$ Human GEO Cohorts, $9$ Matched Contrasts). \textbf{A:} Eleven bioenergetic circuit-breaker axes showing coordinated Heme and [Fe--S] collapse under succinylacetone (\texttt{GSTZ1-KO}), \texttt{MitoBloCK6}, and \texttt{ddC}. \textbf{B:} Virus-free 5-layer cellular torus profiles ($L_1$--$L_5$). \textbf{C:} IFN-free 10-axis phenocopy cosine matrix confirming \texttt{MitoBloCK6} ($+0.60$--$+0.62$) and \texttt{GSTZ1-KO}/succinylacetone ($+0.52$; 9-axis no-\texttt{P08} $+0.86$, $9/10$ signs) while falsifying acute \texttt{IMT1} ($-0.71$ to $-0.90$). \textbf{D:} Direct \texttt{chrM-13} and Nuclear OXPHOS shifts vs.\ retrograde \texttt{ALAS1} and \texttt{ATF4} feedback signatures.}{fig:H22}
+
+% ============================================================================
+% SECTION 8: MASTER ANTI-OVERCLAIM FIREWALL LEDGER & DISCUSSION
+% ============================================================================
+\section{Master Anti-Overclaim Firewall Ledger and Discussion}
+\label{sec:discussion}
+
+In keeping with Part~I~\cite{Logvinovich2026Part1}, Table~\ref{tab:firewall2} seals every primary empirical finding of Part~II alongside every explicitly falsified, confounded, or null hypothesis encountered across Tracks~H14--H19.
+
+\begin{table}[htbp]
+\centering
+\caption{Part~II Master Anti-Overclaim and Causal Firewall Ledger (v2.0.4, Tracks~H0 \& H14--H19, SHA-256 Verified).}
+\label{tab:firewall2}
+\scriptsize
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Track / Audit Claim} & \textbf{Verdict} & \textbf{Exact Quantitative Basis \& Explicit Boundary Condition} \\
+\midrule
+\textbf{H0.} Algebraic \& Zero-RNG Gate & \textcolor{passgreen}{\textbf{PASS}} & $224/224$ self-tests passed (82 new Part~II checks); AST zero-RNG; cyclic descent $\sum D = 0$ ($<10^{-14}$). \\
+\textbf{H14.} Warburg Switch \& Blood \texttt{chrM} & \textcolor{warnamber}{\textbf{PASS / CONFOUNDED}} & Relative $\mathrm{Warburg-OXPHOS}$ positive $7/7$ ($p=0.0156$). \textit{Firewall:} Absolute Warburg/PPP/DMV are \textbf{suppressed vs.\ mock}; blood \texttt{chrM-13} collapse is heavily \textbf{confounded} by neutrophil shift \texttt{M9} ($\rho_S=-0.800$, $p=3.1\times 10^{-3}$). \\
+\textbf{H15.} 12-Stage Bottleneck Forensics & \textcolor{warnamber}{\textbf{PASS / NULL}} & Pure-cell viral chokepoint is $13:0$ down at Mitoribosome ($-0.393$), TOM/TIM ($-0.331$), and NucOX ($-0.494$). \textit{Firewall:} Inside-\texttt{chrM} \texttt{ND6-H12} ($p=0.388$) and \texttt{PolyA6-Comp7} ($p=0.774$) are \textbf{null}. \\
+\textbf{H16.} 6-Way Pan-Pathogen Modes & \textcolor{warnamber}{\textbf{PASS / SCOPED}} & Tri-modal split confirmed: Lytic vs.\ Persistent Herpes Gap $q_{\mathrm{BH}}=0.0336$; Bacterial \texttt{ACOD1} $+7.221$ vs.\ $0.000$ ($q_{\mathrm{BH}}=0.0395$). \textit{Firewall:} \texttt{HSV-1} vs.\ \texttt{HCMV/EBV} ($r_{\mathrm{rb}}=\pm 1.0$, $p=0.0571$) power-bounded by $n=3$ vs.\ $4$. \\
+\textbf{H17.} 16-Organelle \& Codon-Filter & \textcolor{warnamber}{\textbf{PASS / FALSIFIED}} & \texttt{Mitoribosome+TOM/TIM} ($+0.986$), \texttt{Nucleus Pol~II} ($+0.950$), \texttt{26S UPS} ($+0.827$) coupled to OXPHOS ($n=22$, IFN-$\beta$ excised). \textit{Firewall:} Host \textbf{Organelle Codon-Filter Theory falsified} ($p=0.173$--$0.950$); baseline filter drops \texttt{ACOD1}. \\
+\textbf{H18.} Power-Switch, Torus \& Autonomy & \textcolor{warnamber}{\textbf{PASS / FALSIFIED}} & \texttt{STOML2} \#1 ($+0.979$), cytosolic \texttt{UROD} \#2 ($+0.977$), 8-enzyme Heme loop ($\rho=+0.96$); \texttt{RNA\_Resp} max internal rupture $D_{3\to 4}=-0.26$; inducible-safe \texttt{ACOD1} rank~\#2 ($p=8.66\times 10^{-3}$); 4-axis autonomy bifurcation ($p=4.0\times 10^{-4}$). \textit{Firewall:} \textbf{PARP-only NAD$^+$ shutdown falsified} by Ruxolitinib (\texttt{PARP} $-2.62$ vs.\ Heme $+0.18$); \texttt{RNF5} zero-baseline in \texttt{Series16}. \\
+\textbf{H19.} Virus-Free Causal Phenocopy & \textcolor{warnamber}{\textbf{PASS / FALSIFIED}} & Import block (\texttt{MitoBloCK6} $+0.60$--$+0.62$, $8/10$ signs) and endogenous heme block (\texttt{GSTZ1-KO}/succinylacetone $+0.52$; 9-ax no-\texttt{P08} $+0.86$, $9/10$ signs, $p=0.0215$) phenocopy lytic infection. \textit{Firewall:} Acute sub-depleting \textbf{\texttt{IMT1} (\texttt{chrM-13} $+0.04$, $-0.71$ to $-0.90$)} and \textbf{\texttt{siCAD} ($-0.61$, $1/10$ signs)} are \textbf{falsified} as standalone lytic mimics. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Unified Whole-Cell Thermodynamic Synthesis}
+Integrating Part~I~\cite{Logvinovich2026Part1} and Part~II across 23 independent human GEO cohorts establishes a coherent mechanistic model of host--pathogen bioenergetics:
+\begin{itemize}
+    \item \textbf{Why Bulk Blood Studies Misread Viral mtDNA Biology:} The $-0.800$ neutrophil-shift correlation in Track~H14 resolves long-standing discrepancies between clinical blood RNA-seq and pure-cell viral studies~\cite{Guarnieri2023}. Any bulk blood \texttt{chrM} signature unadjusted for granulopoiesis (\texttt{M9}) primarily tracks leukocyte cell-count turnover rather than intracellular mitochondrial transcription.
+    \item \textbf{Three Evolutionary Solutions to Host Bioenergetics:} Obligate intracellular viruses possess $0\text{--}1/5$ complete hardware autonomy pillars and therefore must reprogram the host's 5-layer cellular torus ($\mathbb{Z}/5\mathbb{Z}$). Acute lytic pathogens (\texttt{RNA\_Resp}, \texttt{Flu\_A}, \texttt{HSV-1}) execute a \textit{Mode~A power-strip}---collapsing the nuclear-encoded mitochondrial import/mitoribosome/OXPHOS and heme/[Fe--S] cofactor core upstream of JAK--STAT signaling while leaving compartmentalized \texttt{chrM} mRNA intact. Transforming herpesviruses (\texttt{EBV}) execute the exact mirror opposite---\textit{Mode~B oncogenic overclock}---expanding nuclear mitochondrial biogenesis ($+1.16$ to $+1.53$) and \texttt{MYC/E2F/FOXM1} biomass ($+2.37$) to fuel immortalized B-cell blast division. Metabolically autonomous bacteria ($5/5$ hardware pillars) instead trigger a host-initiated \textit{Mode~C antibacterial brake} anchored on \texttt{ACOD1} itaconate synthesis ($+7.22$, genome-wide rank~\#2).
+    \item \textbf{The Heme--Import Causal Axis:} Unbiased scanning of $15,616$ genes (Track~H18) and independent virus-free perturbation phenocopy (Track~H19) converge on the same non-obvious molecular mechanism: lytic viral bioenergetic shutdown acts neither through IFN-induced PARP NAD$^+$ depletion (falsified by Ruxolitinib) nor through acute sub-depleting \texttt{POLRMT} blockade (falsified by \texttt{IMT1}) nor through passive organelle codon-usage competition (falsified by Track~H17), but specifically phenocopies \textbf{deprivation of the Mito$\to$Cytosol$\to$Mito heme/[Fe--S] cofactor bridge (\texttt{STOML2}/\texttt{UROD}/succinylacetone) and mitochondrial protein import gating (\texttt{TOM/TIM}/\texttt{MitoBloCK6})}.
+\end{itemize}
+
+\subsection{Limitations and Falsifiability Boundaries}
+Five explicit boundaries scope Part~II:
+\begin{enumerate}
+    \item \textbf{Transcriptomic Proxy vs.\ Proteomic and Respirometric Flux:} All 23 GEO cohorts measure steady-state RNA abundance; direct Seahorse oxygen-consumption rates (OCR), free heme/protoporphyrin~IX mass spectrometry, and mitochondrial protein-import pulse-chase assays in infected airway cells are required to verify post-translational kinetics.
+    \item \textbf{Cell-Lineage Confounding, Proliferation State, and Shared-Control Structure:} Restricting strictly to 0\%-neutrophil pure-cell human cultures yields $n = 2$ contrasts each for \texttt{EBV}, \texttt{HCMV}, and live bacteria, bounding exact Mann--Whitney power (e.g., \texttt{HSV-1} vs.\ \texttt{HCMV/EBV} min $p = 0.0571$). Furthermore, pathogen class partially co-varies with host cell lineage and proliferation state: \texttt{Bacteria\_Pure} consists exclusively of primary human macrophages (\texttt{GSE81046}, explaining co-enrichment of myeloid activation genes \texttt{SLAMF1}/\texttt{CCR7}/\texttt{IL2RA} alongside \texttt{ACOD1}, which viral infections can also induce in myeloid cells), whereas \texttt{EBV} captures a 2--28 day transition from resting G$_0$ B cells into rapidly dividing lymphoblastoid blasts (\texttt{Cell Cycle} $+4.290$). Similarly, pan-pathogen Spearman correlations across $n = 22$ contrasts share control arms within multi-timepoint series and span extreme global poles (\texttt{HSV-1} vs.\ \texttt{EBV}), rendering nominal $p$-values anticonservative; consequently, Track~H18 confirms single-cohort JAK-independent suppression of \texttt{ALAD}/\texttt{UROS}/\texttt{UROD}/\texttt{FECH}/\texttt{STOML2}/\texttt{FXN}/\texttt{SLC25A1} directly within \texttt{Series16} SARS-CoV-2 alone.
+    \item \textbf{Cell-Line Heterogeneity Across Virus-Free Perturbations:} Track~H19 compares hepatocellular (\texttt{GSE192760}), AML (\texttt{GSE213976}), and HeLa (\texttt{GSE84631}, \texttt{GSE161733}) perturbation cohorts against epithelial/fibroblast/B-cell/macrophage infection cohorts; matching succinylacetone and \texttt{MitoBloCK6} perturbations directly in Calu-3 and primary human airway epithelium is the next decisive wet-lab test. Moreover, \texttt{GSE192760} (\texttt{GSTZ1-KO}) models chronic endogenous succinylacetone accumulation alongside fumarylacetoacetate in hepatocytes rather than acute exogenous succinylacetone dosing, \texttt{MitoBloCK6} exhibits mild absolute \texttt{NucOX} amplitude ($-0.06$) despite high directional cosine ($+0.60$), and \texttt{GSE213976} (\texttt{IMT1}, \texttt{3v1}) represents acute sub-depleting exposure (\texttt{chrM-13} $+0.04$). Additionally, two of the nine public perturbation contrasts (\texttt{GSE213976} \texttt{IMT1} 3v1 and \texttt{GSE84631} Doxycycline 1v2) contain single-replicate arms in their deposited GEO matrices and warrant replicated confirmation.
+    \item \textbf{Temporal Resolution:} Most infection and drug contrasts represent fixed post-infection or post-treatment windows ($4$--$24\;\mathrm{h}$); dense multi-timepoint sampling is needed to separate primary direct viral protein binding (e.g., SARS-CoV-2 ORF9b$\to$\texttt{TOMM70}) from secondary nuclear retrograde remodeling.
+    \item \textbf{Clinical Translation of Host-Directed Chokepoints:} The 12 mapped $L_1$--$L_5$ chokepoints (\texttt{DHODH}, \texttt{XPO1}, \texttt{SLC25A1}, \texttt{RNF5}, \texttt{UROD}, \texttt{HMOX1}) represent mechanistic prioritization targets rather than clinical dosing recommendations, and require toxicity-window evaluation in primary human tissues.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 9: DATA, CODE AVAILABILITY & CRYPTOGRAPHIC PROVENANCE
+% ============================================================================
+\section{Data, Code Availability, and Cryptographic Provenance}
+\label{sec:data}
+
+All 23 human wet-lab RNA-seq datasets are publicly archived on NCBI GEO (Table~\ref{tab:h19_resp} and Appendix Table~\ref{tab:a1}), and all 25 reference viral, endosymbiont, and bacterial genomes plus official GRCh38.p13 gene annotations (\nolinkurl{Homo_sapiens.gene_info}) are publicly archived on NCBI RefSeq/FTP. To preserve strict independent provenance from Part~I (\url{https://github.com/Dr-Logvinovich/mito-torus-atlas}, frozen v1.7.2 release with its own SHA-256 receipt), the complete Part~II autonomous Zero-RNG engine (\texttt{human\_mito\_atlas\_v204.py}, MIT License), frozen input caches (\texttt{data\_human\_mito/}), and all 25 sealed outputs (\texttt{results\_human\_mito\_atlas/}) are archived independently at \url{https://github.com/Dr-Logvinovich/mito-torus-atlas-part2}. End-to-end deterministic recomputation completes in $303.27\;\mathrm{s}$ (\texttt{python3 human\_mito\_atlas\_v204.py -{}-all}, or \texttt{-{}-all -{}-offline}) and seals FIPS~180-4 SHA-256 digests across all 25 repository outputs (11 core Part~II artifacts in Table~\ref{tab:receipt2}; the 14 backward-verification figures \texttt{fig\_H1}--\texttt{fig\_H14} regenerated by \texttt{v2.0.4} are sealed in the same repository's \texttt{human\_mito\_atlas\_receipt.json}).
+
+\begin{table}[htbp]
+\centering
+\caption{Cryptographic SHA-256 Provenance Receipt Sealed by \texttt{human\_mito\_atlas\_v204.py} (UTC \texttt{2026-12-12T12:12:55Z}, $224/224$ Self-Tests Passed, Runtime $303.27\;\mathrm{s}$, Part~II Core Artifacts in \texttt{mito-torus-atlas-part2}).}
+\label{tab:receipt2}
+\scriptsize
+\begin{tabular}{l l}
+\toprule
+\textbf{Artifact Filename} & \textbf{SHA-256 Digest (Exact Full Hash)} \\
+\midrule
+\texttt{human\_mito\_atlas\_v204.py} & \texttt{abb3d4fbd4a320cf06037f3f26af1ac972d3e1c2b485aa615dee8c4e4a6ff519} \\
+\texttt{human\_mito\_atlas\_v1\_results.json} & \texttt{09dd5ebc05445c0528a7ccb28198dfc2be8395a3db344ca97d3098336f491add} \\
+\texttt{HUMAN\_MITO\_ATLAS\_REPORT.md} & \texttt{13d9c28f8e50a1e03ff7504bd21cc899129440c1f60606667930ac9fc77b670d} \\
+\texttt{fig\_H15\_viral\_mito\_hijack\_cascade.png} & \texttt{f7da4ff49559cf9449f6dfa5313086198a987911b208693bb15901cce8113100} \\
+\texttt{fig\_H16\_virus\_vs\_bacteria\_bioenergetics.png} & \texttt{5b875fb68f8d108ee62629755e60cb804d0c84b4a90e7bd419df621c3e1c5007} \\
+\texttt{fig\_H17\_central\_dogma\_bottleneck\_forensics.png} & \texttt{b8a3e64443d983c6deb227c80594dfd5e51786b50fef0fc974b687d6b7e39046} \\
+\texttt{fig\_H18\_pan\_pathogen\_showdown.png} & \texttt{9f140f138a499bba4afdfe9f0c3f2db9dd1a2651cbba86b57782ea53c0dc5cc8} \\
+\texttt{fig\_H19\_whole\_cell\_16organelle\_interactome.png} & \texttt{f6b9ba0ed4a8552153aa6bb491659bae3bb82c133a4c61847f130ce235b01401} \\
+\texttt{fig\_H20\_power\_switch\_and\_autonomy.png} & \texttt{7b86b6767b6839135cde135451e0af3244aa8254866ffa531e12fa5c2692a937} \\
+\texttt{fig\_H21\_cellular\_torus\_and\_antivirals.png} & \texttt{38ad3dd2f9d3419f9ba1268691b127ac3024040a95d8d5a68ff69d55f7bb00bb} \\
+\texttt{fig\_H22\_causal\_perturbation\_phenocopy.png} & \texttt{e75dbf2621126e246007816c968eb26fa169e2730a3dee5ef848be40418e72e1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+% APPENDIX: SUPPLEMENTARY REFERENCE LEDGERS A1-A4
+% ============================================================================
+\clearpage
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
+
+\section{Supplementary Reference Ledgers (Tracks H14--H19)}
+\label{sec:appendix}
+
+\begin{table}[htbp]
+\centering
+\caption{Track H14 Complete Multi-Cohort Independent Wet-Lab Ledger (19 Infection Cohorts, 36 Contrasts: Direct \texttt{chrM-13}, \texttt{NucOX-23}, Mitonuclear Gap, \texttt{M8} IFN, \texttt{M10} NF-$\kappa$B/Itaconate, and \texttt{M9} Neutrophil Shift).}
+\label{tab:a1}
+\fittable{%
+\scriptsize
+\begin{tabular}{l l l r r r r r r}
+\toprule
+\textbf{Domain} & \textbf{Compartment} & \textbf{Cohort / Contrast ($n_{\mathrm{trt}}\mathrm{v}n_{\mathrm{ctl}}$)} & \textbf{\texttt{chrM-13}} & \textbf{NucOX} & \textbf{Gap} & \textbf{IFN} & \textbf{M10} & \textbf{Neut M9} \\
+\midrule
+Virus & Pure\_Cell & \texttt{GSE147507:S1\_NHBE\_SARS2} (3v3) & $+0.04$ & $+0.08$ & $-0.04$ & $+0.37$ & $+0.47$ & $+0.53$ \\
+Virus & Pure\_Cell & \texttt{GSE147507:S2\_A549\_SARS2} (3v3) & $+0.30$ & $-0.06$ & $+0.36$ & $+1.27$ & $+0.20$ & $+0.00$ \\
+Virus & Pure\_Cell & \texttt{GSE147507:S3\_A549\_RSV} (2v2) & $+0.19$ & $-0.11$ & $+0.30$ & $+2.86$ & $+0.14$ & $-0.02$ \\
+Virus & Pure\_Cell & \texttt{GSE147507:S4\_A549\_IAV} (2v2) & $-0.08$ & $-0.14$ & $+0.06$ & $+0.17$ & $+0.02$ & $+0.00$ \\
+Virus & Pure\_Cell & \texttt{GSE147507:S5\_A549\_SARS2} (3v3) & $-0.30$ & $-0.42$ & $+0.12$ & $+0.59$ & $+0.57$ & $+0.09$ \\
+Virus & Pure\_Cell & \texttt{GSE147507:S7\_Calu3\_SARS2} (3v3) & $+0.20$ & $-0.73$ & $+0.93$ & $+2.53$ & $+1.44$ & $+0.07$ \\
+Virus & Pure\_Cell & \texttt{GSE147507:S8\_A549\_HPIV3} (3v3) & $+0.66$ & $-0.47$ & $+1.13$ & $+3.84$ & $+0.99$ & $+0.05$ \\
+Virus & Pure\_Cell & \texttt{GSE147507:S8\_A549\_RSV} (3v3) & $-0.04$ & $-0.51$ & $+0.47$ & $+3.18$ & $+1.46$ & $+0.16$ \\
+Virus & Pure\_Cell & \texttt{GSE147507:S9\_NHBE\_IAV} (4v4) & $-0.18$ & $-0.20$ & $+0.02$ & $+2.40$ & $+0.52$ & $+0.01$ \\
+Virus & Pure\_Cell & \texttt{GSE147507:S9\_NHBE\_IAVdNS1} (4v4) & $-0.88$ & $-0.16$ & $-0.73$ & $+5.68$ & $+1.40$ & $+0.19$ \\
+Virus & Pure\_Cell & \texttt{GSE149273:RhinovirusA} (30v30) & $-0.16$ & $-0.20$ & $+0.04$ & $+3.35$ & $+1.26$ & $+0.15$ \\
+Virus & Pure\_Cell & \texttt{GSE149273:RhinovirusC} (30v30) & $-0.11$ & $-0.14$ & $+0.03$ & $+3.19$ & $+0.82$ & $+0.08$ \\
+Virus & Pure\_Cell & \texttt{GSE89008:IAV\_H1N1\_HTBE} (17v26) & $+0.34$ & $-0.09$ & $+0.42$ & $+3.67$ & $+0.38$ & $-0.01$ \\
+Virus & Pure\_Cell & \texttt{GSE124118:HSV1\_HFF1\_4h} (6v6) & $+0.99$ & $-1.32$ & $+2.31$ & $-1.30$ & $-1.24$ & $-0.00$ \\
+Virus & Pure\_Cell & \texttt{GSE124118:HSV1\_HFF1\_8h} (6v6) & $-0.15$ & $-2.46$ & $+2.31$ & $-1.99$ & $-1.86$ & $+0.00$ \\
+Virus & Pure\_Cell & \texttt{GSE100576:HSV1\_TotalRNA} (2v2) & $+1.08$ & $-1.19$ & $+2.27$ & $-0.02$ & $-0.11$ & $-0.08$ \\
+Virus & Pure\_Cell & \texttt{GSE120890:HCMV\_WT\_HFF} (3v3) & $-0.90$ & $-0.75$ & $-0.15$ & $-1.40$ & $-0.07$ & $-0.02$ \\
+Virus & Pure\_Cell & \texttt{GSE99454:HCMV\_WT\_HFF} (6v12) & $+0.07$ & $+0.36$ & $-0.29$ & $+1.48$ & $+0.29$ & $-0.08$ \\
+Virus & Pure\_Cell & \texttt{GSE125974:EBV\_Early\_d2-7} (9v3) & $-0.90$ & $+1.30$ & $-2.19$ & $+2.88$ & $+0.40$ & $-0.09$ \\
+Virus & Pure\_Cell & \texttt{GSE125974:EBV\_LateLCL\_d14-28} (9v3) & $-1.38$ & $+1.09$ & $-2.47$ & $+2.86$ & $+0.33$ & $-0.10$ \\
+Bact & Pure\_Cell & \texttt{GSE81046:Listeria\_Macroph.} (166v166) & $-0.01$ & $-0.38$ & $+0.37$ & $+1.62$ & $+2.57$ & $-0.29$ \\
+Bact & Pure\_Cell & \texttt{GSE81046:Salmonella\_Macroph.} (171v166) & $-0.05$ & $-0.86$ & $+0.81$ & $+4.19$ & $+3.28$ & $-0.22$ \\
+\midrule
+Virus & Airway\_Swab & \texttt{GSE156063:SARS2\_vs\_NonViral} (93v100) & $-0.05$ & $+0.18$ & $-0.23$ & $+1.74$ & $-0.94$ & $-1.68$ \\
+Virus & Airway\_Swab & \texttt{GSE156063:OtherVirus\_vs\_NonV} (41v100) & $-0.31$ & $-0.23$ & $-0.08$ & $+2.31$ & $+1.01$ & $-0.30$ \\
+Virus & Airway\_Swab & \texttt{GSE152075:SARS2\_Swab} (430v54) & $+0.30$ & $-0.90$ & $+1.20$ & $+1.73$ & $+0.82$ & $+0.42$ \\
+\midrule
+Virus & Whole\_Blood & \texttt{GSE157103:COVID19\_vs\_NonC} (100v26) & $-0.16$ & $+0.01$ & $-0.17$ & $+1.08$ & $+0.21$ & $-0.10$ \\
+Virus & Whole\_Blood & \texttt{GSE152418:COVID19\_PBMC} (16v17) & $+0.06$ & $+0.24$ & $-0.18$ & $+0.57$ & $-0.44$ & $+0.18$ \\
+Virus & Whole\_Blood & \texttt{GSE171110:Severe\_COVID19} (44v10) & $-0.94$ & $-0.07$ & $-0.87$ & $+1.04$ & $+0.29$ & $\mathbf{+2.72}$ \\
+Virus & Whole\_Blood & \texttt{GSE152641:COVID19\_Blood} (62v24) & $-0.38$ & $-0.04$ & $-0.34$ & $+1.31$ & $+0.25$ & $\mathbf{+1.69}$ \\
+Virus & Whole\_Blood & \texttt{GSE161731:COVID19\_vs\_Ctrl} (77v19) & $+0.15$ & $-0.03$ & $+0.18$ & $-0.07$ & $-0.03$ & $+0.35$ \\
+Virus & Whole\_Blood & \texttt{GSE161731:Influenza\_vs\_Ctrl} (17v19) & $-0.52$ & $-0.25$ & $-0.28$ & $+1.96$ & $+0.40$ & $+0.85$ \\
+Virus & Whole\_Blood & \texttt{GSE161731:SeasonalCoV} (61v19) & $+0.10$ & $-0.27$ & $+0.37$ & $+0.58$ & $+0.15$ & $+0.88$ \\
+Bact & Whole\_Blood & \texttt{GSE161731:Bact\_Pneumonia} (24v19) & $-1.32$ & $-0.94$ & $-0.38$ & $-0.95$ & $+0.63$ & $\mathbf{+3.10}$ \\
+Bact & Whole\_Blood & \texttt{GSE154918:Septic\_Shock} (29v40) & $-0.77$ & $+0.14$ & $-0.90$ & $-0.81$ & $+0.25$ & $\mathbf{+3.77}$ \\
+Bact & Whole\_Blood & \texttt{GSE185263:Bacterial\_Sepsis} (348v44) & $-1.09$ & $+0.29$ & $-1.38$ & $+0.81$ & $+0.58$ & $\mathbf{+2.77}$ \\
+Bact & Whole\_Blood & \texttt{GSE107991:Active\_TB} (21v12) & $-0.71$ & $-0.02$ & $-0.68$ & $+0.64$ & $+0.41$ & $\mathbf{+1.50}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Tracks H15--H16 Expanded 15-Virus RefSeq Codon-Wobble Demand and CpG Profile Benchmarked Against Human \texttt{chrM} H12 ($+$) and \texttt{ND6} ($-$).}
+\label{tab:a2}
+\fittable{%
+\scriptsize
+\begin{tabular}{l l r r r r r r}
+\toprule
+\textbf{Genome} & \textbf{Class} & \textbf{GC \%} & \textbf{CpG O/E} & \textbf{W3 ($\mathrm{A_3+T_3}$\%)} & \textbf{G3 \%} & \textbf{Leu-\texttt{UUA} \%} & \textbf{Leu-\texttt{UUG} \%} \\
+\midrule
+Human \texttt{chrM} H12 ($+$) & \texttt{chrM} & $44.4\%$ & $0.641$ & $51.8\%$ & $5.0\%$ & $10.4\%$ & $1.6\%$ \\
+Human \texttt{chrM} \texttt{ND6} ($-$) & \texttt{chrM} & $42.7\%$ & $0.608$ & $61.5\%$ & $35.1\%$ & $42.1\%$ & $42.1\%$ \\
+\midrule
+SARS-CoV-2 & RNA\_Resp & $38.0\%$ & $0.408$ & $71.8\%$ & $12.9\%$ & $27.1\%$ & $18.5\%$ \\
+Influenza A (H1N1, 8 seg) & Influenza\_RNA & $43.4\%$ & $0.452$ & $55.7\%$ & $24.1\%$ & $10.0\%$ & $20.5\%$ \\
+Influenza B (Lee40, 8 seg) & Influenza\_RNA & $40.2\%$ & $0.331$ & $63.1\%$ & $18.9\%$ & $21.8\%$ & $16.9\%$ \\
+HSV-1 (HHV-1) & Alpha\_Herpes & $68.3\%$ & $1.009$ & $16.6\%$ & $37.9\%$ & $1.8\%$ & $9.0\%$ \\
+HSV-2 (HHV-2) & Alpha\_Herpes & $70.4\%$ & $1.059$ & $13.0\%$ & $39.4\%$ & $1.0\%$ & $6.5\%$ \\
+VZV (HHV-3) & Alpha\_Herpes & $46.0\%$ & $1.136$ & $57.7\%$ & $21.6\%$ & $32.1\%$ & $17.9\%$ \\
+HCMV (HHV-5) & DNA\_Herpes & $57.5\%$ & $1.193$ & $29.1\%$ & $32.8\%$ & $5.8\%$ & $15.7\%$ \\
+EBV (HHV-4) & DNA\_Onco & $59.5\%$ & $0.614$ & $31.9\%$ & $31.1\%$ & $3.9\%$ & $9.9\%$ \\
+KSHV (HHV-8) & DNA\_Onco & $53.8\%$ & $0.816$ & $38.9\%$ & $29.9\%$ & $8.6\%$ & $13.6\%$ \\
+HBV & DNA\_Onco & $48.5\%$ & $0.535$ & $51.4\%$ & $22.1\%$ & $10.0\%$ & $18.6\%$ \\
+HCV & RNA\_Onco & $58.2\%$ & $0.731$ & $31.7\%$ & $29.9\%$ & $3.1\%$ & $12.5\%$ \\
+HPV-16 & DNA\_Onco & $36.5\%$ & $0.425$ & $74.0\%$ & $14.4\%$ & $50.2\%$ & $17.6\%$ \\
+HPV-18 & DNA\_Onco & $40.4\%$ & $0.525$ & $67.0\%$ & $17.5\%$ & $40.3\%$ & $21.8\%$ \\
+HIV-1 & Retro & $42.1\%$ & $0.206$ & $63.7\%$ & $20.7\%$ & $31.2\%$ & $14.5\%$ \\
+HTLV-1 & Retro\_Onco & $53.5\%$ & $0.580$ & $44.6\%$ & $16.9\%$ & $14.2\%$ & $4.7\%$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Track H18 Complete 8-Enzyme Mito$\to$Cytosol$\to$Mito Heme Loop, [Fe--S] Cofactor, Cardiolipin/ER-MAM Hubs, and IMM Power Cables Across Six Pathogen Families ($n = 22$ Drug-Free Contrasts) and Ruxolitinib.}
+\label{tab:a3}
+\fittable{%
+\scriptsize
+\begin{tabular}{l l r r r r r r r r}
+\toprule
+\textbf{Gene} & \textbf{Mechanistic Step / Role} & \textbf{$\rho_{\mathrm{OX}}$} & \textbf{$q_{\mathrm{BH}}$} & \textbf{RNA} & \textbf{HSV-1} & \textbf{EBV} & \textbf{Bact} & \textbf{S2-S16} & \textbf{Rux $\Delta$} \\
+\midrule
+\texttt{ALAS1} & 1. Mito Matrix (Gly+SucCoA$\to$ALA) & $+0.57$ & $6.97\times 10^{-3}$ & $-0.03$ & $-0.56$ & $+3.38$ & $+0.26$ & $-0.74$ & $+0.07$ \\
+\texttt{ALAD} & 2. Cytosol (ALA$\to$PBG) & $+0.73$ & $1.92\times 10^{-4}$ & $-0.33$ & $-2.04$ & $+0.47$ & $-1.14$ & $-1.22$ & $+0.23$ \\
+\texttt{HMBS} & 3. Cytosol (PBG$\to$HMB) & $+0.46$ & $3.16\times 10^{-2}$ & $-0.38$ & $+0.10$ & $+2.49$ & $-1.07$ & $-1.02$ & $+0.33$ \\
+\texttt{UROS} & 4. Cytosol (HMB$\to$UroIII) & $+0.86$ & $7.46\times 10^{-7}$ & $-0.18$ & $-2.04$ & $+0.98$ & $-1.01$ & $-1.51$ & $+0.12$ \\
+\texttt{UROD} & 5. Cytosol (UroIII$\to$CoproIII) & $\mathbf{+0.98}$ & $4.26\times 10^{-14}$ & $-0.24$ & $-1.58$ & $+1.50$ & $-0.58$ & $-0.64$ & $+0.10$ \\
+\texttt{CPOX} & 6. Mito IMS (CoproIII$\to$ProtogenIX) & $+0.56$ & $6.97\times 10^{-3}$ & $-0.22$ & $-1.37$ & $+3.92$ & $-1.48$ & $-0.60$ & $+0.27$ \\
+\texttt{PPOX} & 7. Mito IMM (ProtogenIX$\to$ProtoIX) & $+0.56$ & $6.97\times 10^{-3}$ & $-0.42$ & $-1.04$ & $-0.22$ & $-1.02$ & $-0.32$ & $+0.13$ \\
+\texttt{FECH} & 8. Mito Matrix ($\mathrm{Fe}^{2+} \to \mathrm{HEME}$) & $+0.69$ & $6.24\times 10^{-4}$ & $-0.26$ & $-1.72$ & $+1.53$ & $-1.28$ & $-1.63$ & $+0.34$ \\
+\midrule
+\texttt{HMOX1} & Catabolism (Heme Oxygenase~1) & $+0.66$ & $1.14\times 10^{-3}$ & $-0.01$ & $-1.15$ & $+1.28$ & $-2.15$ & $-0.22$ & $-0.56$ \\
+\texttt{STOML2} & IMM Cardiolipin Supercomplex & $\mathbf{+0.98}$ & $4.26\times 10^{-14}$ & $-0.21$ & $-1.73$ & $+1.92$ & $-0.62$ & $-0.84$ & $+0.15$ \\
+\texttt{RNF5} & ER-MAM E3 Ligase (MAVS/STING) & $\mathbf{+0.95}$ & $4.27\times 10^{-11}$ & $-0.26$ & $-1.22$ & $+2.70$ & $-0.70$ & $+0.00$ & $+0.00$ \\
+\texttt{FXN} & Mito [Fe--S] Frataxin & $+0.86$ & $7.46\times 10^{-7}$ & $-0.36$ & $-1.03$ & $+1.10$ & $-0.53$ & $-1.44$ & $+0.57$ \\
+\texttt{MPC1} & IMM Pyruvate Carrier~1 & $+0.58$ & $6.65\times 10^{-3}$ & $-0.22$ & $-1.48$ & $-0.17$ & $-0.64$ & $-0.32$ & $+0.27$ \\
+\texttt{MPC2} & IMM Pyruvate Carrier~2 & $+0.79$ & $2.52\times 10^{-5}$ & $-0.49$ & $-1.46$ & $+0.29$ & $-0.16$ & $-0.80$ & $-0.03$ \\
+\texttt{SLC25A1} & IMM Citrate Export (Lipids) & $+0.75$ & $1.14\times 10^{-4}$ & $-0.29$ & $-1.52$ & $+0.94$ & $-0.41$ & $-1.41$ & $+0.33$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Track H18 Inducible-Safe Unbiased Genome-Wide Discoveries ($15,616$ Protein-Coding Genes, $n = 22$ Drug-Free Contrasts): Top-10 Non-Canonical-OXPHOS/MRP/mtRNA Master Switches (Left) and Top-10 Virus-vs-Bacteria Discriminators Recovering \texttt{ACOD1} at Rank~\#2 (Right).}
+\label{tab:a4}
+\fittable{%
+\scriptsize
+\begin{tabular}{r l r r c | r l r r r r}
+\toprule
+\textbf{\#} & \textbf{Master Switch} & \textbf{$\rho_{\mathrm{OX}}$} & \textbf{$q_{\mathrm{BH}}$} & \textbf{JAK-Ind?} & \textbf{\#} & \textbf{Bact vs.\ Virus} & \textbf{Virus} & \textbf{Bact} & \textbf{$\Delta(\mathrm{B-V})$} & \textbf{Exact $p$} \\
+\midrule
+1 & \texttt{STOML2} & $+0.979$ & $4.4\times 10^{-11}$ & YES & 1 & \texttt{SLAMF1} & $+0.01$ & $+7.98$ & $+7.98$ & $8.66\times 10^{-3}$ \\
+2 & \texttt{UROD} & $+0.977$ & $4.4\times 10^{-11}$ & YES & 2 & \textbf{\texttt{ACOD1}} & $+0.00$ & $+7.22$ & $\mathbf{+7.22}$ & $8.66\times 10^{-3}$ \\
+3 & \texttt{DAD1} & $+0.974$ & $8.7\times 10^{-11}$ & YES & 3 & \texttt{CCR7} & $-0.28$ & $+6.94$ & $+7.22$ & $8.66\times 10^{-3}$ \\
+4 & \texttt{SNRPC} & $+0.974$ & $8.7\times 10^{-11}$ & YES & 4 & \texttt{TNIP3} & $+0.23$ & $+6.86$ & $+6.63$ & $8.66\times 10^{-3}$ \\
+5 & \texttt{ATP6V0E2} & $+0.973$ & $1.1\times 10^{-10}$ & YES & 5 & \texttt{INHBA} & $+0.24$ & $+6.76$ & $+6.52$ & $8.66\times 10^{-3}$ \\
+6 & \texttt{TRAPPC2L} & $+0.971$ & $2.0\times 10^{-10}$ & YES & 6 & \texttt{PTGS2} & $+0.40$ & $+6.53$ & $+6.13$ & $8.66\times 10^{-3}$ \\
+7 & \texttt{PSMC5} & $+0.970$ & $2.4\times 10^{-10}$ & YES & 7 & \texttt{IL2RA} & $+0.00$ & $+6.02$ & $+6.02$ & $8.66\times 10^{-3}$ \\
+8 & \texttt{COMMD9} & $+0.965$ & $8.3\times 10^{-10}$ & YES & 8 & \texttt{SOCS3} & $+0.61$ & $+6.61$ & $+5.99$ & $8.66\times 10^{-3}$ \\
+9 & \texttt{POLR2H} & $+0.964$ & $1.0\times 10^{-9}$ & no & 9 & \texttt{CCL20} & $+0.82$ & $+6.70$ & $+5.87$ & $8.66\times 10^{-3}$ \\
+10 & \texttt{NMRAL1} & $+0.963$ & $1.1\times 10^{-9}$ & YES & 10 & \texttt{TM4SF1} & $-0.35$ & $+5.51$ & $+5.86$ & $8.66\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}}
+\par\vspace{0.25em}\parbox{\textwidth}{\scriptsize \textit{Anti-overclaim notes:} (Left) Canonical OXPHOS, mitoribosome, and mtRNA-machinery subunits are excluded; \texttt{STOML2} (\#1) is a nuclear-encoded IMM cardiolipin supercomplex scaffold, whereas \texttt{UROD} (\#2 overall) is the \#1 strictly cytosolic switch. Genes with zero \texttt{Series16} baseline (\texttt{RNF5}) or positive \texttt{Series16} induction (\texttt{ATG4B}, rank~\#12) are explicitly flagged as \texttt{n/a (0-base)} or \texttt{up (+S16)} in \texttt{v2.0.4} (Check~222). (Right) With $n=2$ pure bacterial macrophage vs.\ $n=20$ viral contrasts, the exact combinatorial Mann--Whitney floor is $p = 2/\binom{22}{2} = 8.66\times 10^{-3}$; \texttt{ACOD1}'s BH-FDR significance ($q_{\mathrm{BH}}=0.0395$) is established in the pre-specified Track~H16 family test, and myeloid cell-lineage co-enrichment is scoped in Section~\ref{sec:discussion}.}
+\end{table}
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\clearpage
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Logvinovich2026Part1}
+Logvinovich, V. \& Perez, J.-C. The Human Mitochondrial Torus Atlas: zero-parameter algebraic, evolutionary, clinical, onco-viral, pharmacological, and central dogma audit of the 25th human chromosome (\texttt{chrM}). Preprint v1.7.2, \url{https://github.com/Dr-Logvinovich/mito-torus-atlas} (2026).
+
+\bibitem{Benjamini1995}
+Benjamini, Y. \& Hochberg, Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. \textit{J.\ R.\ Stat.\ Soc.\ B} \textbf{57}, 289--300 (1995).
+
+\bibitem{BlancoMelo2020}
+Blanco-Melo, D. \textit{et al.} Imbalanced host response to SARS-CoV-2 drives development of COVID-19. \textit{Cell} \textbf{181}, 1036--1045 (2020). NCBI GEO \texttt{GSE147507}.
+
+\bibitem{Guarnieri2023}
+Guarnieri, J.\,W. \textit{et al.} Core mitochondrial genes are down-regulated during SARS-CoV-2 infection of rodent and human hosts. \textit{Sci.\ Transl.\ Med.} \textbf{15}, eabq1533 (2023).
+
+\bibitem{Overmyer2021}
+Overmyer, K.\,A. \textit{et al.} Large-scale multi-omic analysis of COVID-19 severity. \textit{Cell Syst.} \textbf{12}, 23--40 (2021). NCBI GEO \texttt{GSE157103}.
+
+\bibitem{Arunachalam2020}
+Arunachalam, P.\,S. \textit{et al.} Systems biological assessment of immunity to mild versus severe COVID-19 infection in humans. \textit{Science} \textbf{369}, 1210--1220 (2020). NCBI GEO \texttt{GSE152418}.
+
+\bibitem{Levy2021}
+L\'evy, Y. \textit{et al.} CD177, a specific marker of neutrophil activation, is associated with coronavirus disease 2019 severity and death. \textit{iScience} \textbf{24}, 102711 (2021). NCBI GEO \texttt{GSE171110}.
+
+\bibitem{Thair2021}
+Thair, S.\,A. \textit{et al.} Transcriptomic similarities and differences in host response between SARS-CoV-2 and other viral infections. \textit{iScience} \textbf{24}, 101947 (2021). NCBI GEO \texttt{GSE152641}.
+
+\bibitem{Mick2020}
+Mick, E. \textit{et al.} Upper airway gene expression reveals suppressed immune responses to SARS-CoV-2 compared with other respiratory viruses. \textit{Nat.\ Commun.} \textbf{11}, 5854 (2020). NCBI GEO \texttt{GSE156063}.
+
+\bibitem{McClain2021}
+McClain, M.\,T. \textit{et al.} Dysregulated transcriptional responses to SARS-CoV-2 in the periphery. \textit{Nat.\ Commun.} \textbf{12}, 1079 (2021). NCBI GEO \texttt{GSE161731}.
+
+\bibitem{Lieberman2020}
+Lieberman, N.\,A.\,P. \textit{et al.} In vivo antiviral host transcriptional response to SARS-CoV-2 by viral load, sex, and age. \textit{PLoS Biol.} \textbf{18}, e3000849 (2020). NCBI GEO \texttt{GSE152075}.
+
+\bibitem{Nedelec2016}
+N\'ed\'elec, Y. \textit{et al.} Genetic ancestry and natural selection drive population differences in immune responses to pathogens. \textit{Cell} \textbf{167}, 657--669 (2016). NCBI GEO \texttt{GSE81046}.
+
+\bibitem{Baghela2022}
+Baghela, A. \textit{et al.} Predicting sepsis severity at first clinical presentation: the role of endotypes and mechanistic signatures. \textit{EBioMedicine} \textbf{75}, 103776 (2022). NCBI GEO \texttt{GSE185263}.
+
+\bibitem{Singhania2018}
+Singhania, A. \textit{et al.} A modular transcriptional signature identifies phenotypic heterogeneity of human tuberculosis infection. \textit{Nat.\ Commun.} \textbf{9}, 2308 (2018). NCBI GEO \texttt{GSE107991}.
+
+\bibitem{Heinz2018}
+Heinz, S. \textit{et al.} Transcription elongation can affect genome 3D structure. \textit{Cell} \textbf{174}, 1522--1536 (2018). NCBI GEO \texttt{GSE89008}.
+
+\bibitem{Wang2019}
+Wang, C. \textit{et al.} RNA sequencing analyses of gene expression during Epstein--Barr virus infection of primary B lymphocytes. \textit{J.\ Virol.} \textbf{93}, e00226-19 (2019). NCBI GEO \texttt{GSE125974}.
+
+\bibitem{Mills2018}
+Mills, E.\,L. \textit{et al.} Itaconate is an anti-inflammatory metabolite that activates Nrf2 via alkylation of KEAP1. \textit{Nature} \textbf{556}, 113--117 (2018).
+
+\bibitem{Forterre2016}
+Forterre, P. To be or not to be alive: how recent discoveries challenge the traditional definitions of viruses and life. \textit{Stud.\ Hist.\ Philos.\ Biol.\ Biomed.\ Sci.} \textbf{59}, 100--108 (2016).
+
+\bibitem{Quiros2017}
+Quir\'os, P.\,M. \textit{et al.} Multi-omics analysis identifies ATF4 as a key regulator of the mitochondrial stress response in mammals. \textit{J.\ Cell Biol.} \textbf{216}, 2027--2045 (2017). NCBI GEO \texttt{GSE84631}.
+
+\bibitem{Bonekamp2020}
+Bonekamp, N.\,A. \textit{et al.} Small-molecule inhibitors of human mitochondrial DNA transcription. \textit{Nature} \textbf{588}, 712--716 (2020).
+
+\bibitem{GEO_GSE149273}
+NCBI Gene Expression Omnibus, Accession \texttt{GSE149273}: Human airway epithelial RNA-seq under Rhinovirus~A and Rhinovirus~C infection (GRCh38.p13). \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149273}.
+
+\bibitem{GEO_GSE154918}
+NCBI Gene Expression Omnibus, Accession \texttt{GSE154918}: Human clinical whole-blood RNA-seq in bacterial septic shock vs.\ healthy controls (GRCh38.p13). \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154918}.
+
+\bibitem{GEO_GSE124118}
+NCBI Gene Expression Omnibus, Accession \texttt{GSE124118}: Human foreskin fibroblast (\texttt{HFF-1}) RNA-seq time-course under lytic \texttt{HSV-1} infection (4\,h and 8\,h, GRCh38.p13). \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124118}.
+
+\bibitem{GEO_GSE100576}
+NCBI Gene Expression Omnibus, Accession \texttt{GSE100576}: Total RNA-seq of wild-type \texttt{HSV-1}-infected human foreskin fibroblasts vs.\ mock (GRCh38.p13). \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100576}.
+
+\bibitem{GEO_GSE120890}
+NCBI Gene Expression Omnibus, Accession \texttt{GSE120890}: Wild-type \texttt{HCMV} (Merlin) infection of human foreskin fibroblasts vs.\ mock (GRCh38.p13). \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120890}.
+
+\bibitem{GEO_GSE99454}
+NCBI Gene Expression Omnibus, Accession \texttt{GSE99454}: Wild-type \texttt{HCMV} infection of primary human fibroblasts vs.\ mock (GRCh38.p13). \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99454}.
+
+\bibitem{GEO_GSE192760}
+NCBI Gene Expression Omnibus, Accession \texttt{GSE192760}: Virus-free human hepatocellular \texttt{GSTZ1-KO} (endogenous succinylacetone accumulation) vs.\ parental RNA-seq (GRCh38.p13). \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE192760}.
+
+\bibitem{GEO_GSE213976}
+NCBI Gene Expression Omnibus, Accession \texttt{GSE213976}: Virus-free human AML RNA-seq under selective \texttt{POLRMT} inhibition (\texttt{IMT1}) vs.\ vehicle (GRCh38.p13). \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213976}.
+
+\bibitem{GEO_GSE161733}
+NCBI Gene Expression Omnibus, Accession \texttt{GSE161733}: Virus-free human HeLa RNA-seq under \texttt{siCAD} pyrimidine knockdown, \texttt{ddC} \texttt{POLG} mtDNA depletion, and \texttt{siCAD+ddC} double perturbation (GRCh38.p13). \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161733}.
+
+\end{thebibliography}
+
+\end{document}
