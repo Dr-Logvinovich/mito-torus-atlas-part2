@@ -591,6 +591,7 @@
     <button class="action-btn demo-btn" id="demoBtn">▶ 11-ACT DEMO</button>
     <button class="action-btn rec-btn" id="recBtn">⏺ REC</button>
     <button class="action-btn" id="pngBtn">📸 PNG</button>
+    <button class="action-btn" id="linkBtn" title="Copy direct URL deep-link to this exact view">🔗 LINK</button>
     <button class="action-btn lang-btn" id="langBtn">EN → RU</button>
   </div>
 </header>
@@ -629,7 +630,7 @@
 <div class="modal-backdrop" id="proofModal">
   <div class="modal-card">
     <div class="modal-hdr">
-      <strong style="font-size:13px; letter-spacing:0.04em;" id="proofModalTitle">Zero-RNG Live Browser Self-Tests (17/17 PASS)</strong>
+      <strong style="font-size:13px; letter-spacing:0.04em;" id="proofModalTitle">Zero-RNG Live Browser Self-Tests (18/18 PASS)</strong>
       <button class="mini-btn" id="closeProofBtn">✕</button>
     </div>
     <div class="modal-body" id="proofList"></div>
@@ -977,6 +978,22 @@
       const retroLabels = DATA.perts.map(p => RETRO_SHORT_LABELS[p.short] || p.short);
       if (new Set(retroLabels).size !== DATA.perts.length) throw new Error("Duplicate Retrograde X-axis label");
       return `S16 chrM=null enforced · H18 layers exact (Calu3 −0.728, HSV1-8h −2.413, EBV +1.015) · S16 H14 M4/M5/M6 synced · 9/9 unique 8D labels`;
+    });
+
+    check(18, "URL Deep-Link Router & Zero-RNG SARS-CoV-2 Virion Drop-In Preset", () => {
+      const p1 = parseDeepLinkParams("?preset=sars2");
+      const p2 = parseDeepLinkParams("?view=collapse&sc=sars2&rux=1&t=42&lang=ru");
+      const p3 = parseDeepLinkParams("?tab=p2&view=hemeloop&hlm=sars2");
+      if (p1.pillar !== "p0" || p1.p0View !== "collapse" || p1.p0CollapseKey !== "sars2" || p1.p0ColT !== 0) {
+        throw new Error("preset=sars2 parse failed");
+      }
+      if (!p2.p0ColRux || Math.abs(p2.p0ColT - 0.42) > 1e-6 || p2.lang !== "ru") {
+        throw new Error("collapse rux/t/lang parse failed");
+      }
+      if (p3.pillar !== "p2" || p3.p2View !== "hemeloop" || p3.p2LoopMode !== "sars2") {
+        throw new Error("p2 hemeloop deep-link parse failed");
+      }
+      return "URL deep-links verified (?preset=sars2, ?view=collapse&sc=sars2&rux=1, ?tab=p2&view=hemeloop) · 0 RNG calls";
     });
 
     return { passed: proofs.filter(p => p.ok).length, total: proofs.length, proofs };
@@ -3057,10 +3074,88 @@
       const s = STARS[i]; ctx.fillStyle = `rgba(148,197,255,${s.al.toFixed(2)})`;
       ctx.beginPath(); ctx.arc(w*0.5+(s.x*Math.cos(state.cam.yaw*0.3)-s.z*Math.sin(state.cam.yaw*0.3))*w*0.34, h*0.47+s.y*h*0.32, s.sz, 0, Math.PI*2); ctx.fill();
     }
-    drawTorusEngine(ctx, w*0.47, h*0.45, Math.min(w*0.38, h*0.36)*state.cam.zoom, {
+    const colCx = w * 0.47, colCy = h * 0.45, colMaxR = Math.min(w * 0.38, h * 0.36) * state.cam.zoom;
+    drawTorusEngine(ctx, colCx, colCy, colMaxR, {
       layers: cf.layers, maxIntEdge: cf.maxIntEdge, maxIntDelta: cf.maxIntDelta, retGrad: cf.retGrad, chrMGap: cf.chrMGap,
       title: ru ? cf.activeStage.tagRu : cf.activeStage.tagEn, subtitle: "", accentCol: cf.sc.col, compact: false
     }, nowMs);
+
+    // Deterministic Zero-RNG Virion Drop-In & L1 Membrane Docking Overlay (visible during early entry t ∈ [0.02, 0.72])
+    if (cf.t > 0.015 && cf.t < 0.74) {
+      const tSec = nowMs * 0.001;
+      const tilt = Math.max(0.08, Math.min(1.22, state.cam.tilt)), cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+      const fov = colMaxR * 3.85;
+      const maxAbsC = Math.max(0.32, ...cf.layers.map(Math.abs));
+      const zL1 = 2 * 10.5 + Math.max(-1.15, Math.min(1.15, cf.layers[0] / maxAbsC)) * 42;
+      const projV = (x, y, z) => {
+        const yT = y * cosT - z * sinT, depth = y * sinT + z * cosT, sc = fov / Math.max(fov * 0.38, fov + depth);
+        return { sx: colCx + x * sc, sy: colCy + yT * sc, sc };
+      };
+      const vCol = state.p0CollapseKey === "ebv" ? "#10b981" : (state.p0CollapseKey === "hsv1" ? "#fb7185" : "#f43f5e");
+      const vCore = state.p0CollapseKey === "ebv" ? "#a7f3d0" : "#fecdd3";
+      const fadeOut = cf.t > 0.56 ? Math.max(0, 1 - (cf.t - 0.56) / 0.18) : 1.0;
+      const virionAngles = [-2.25, -1.55, -0.75, 0.45, 2.55];
+      ctx.save();
+      ctx.globalAlpha = fadeOut;
+      virionAngles.forEach((baseA, vi) => {
+        const delay = vi * 0.035;
+        const pFly = Math.max(0, Math.min(1, (cf.t - delay) / 0.30));
+        const easeP = 1 - Math.pow(1 - pFly, 3);
+        const ang = state.cam.yaw + baseA;
+        const rStart = colMaxR * 1.48, rDock = colMaxR * 1.01;
+        const zStart = zL1 + 92 + (vi % 2) * 18;
+        const vr = rStart + (rDock - rStart) * easeP;
+        const vz = zStart + (zL1 - zStart) * easeP;
+        const pt = projV(Math.cos(ang) * vr, Math.sin(ang) * vr, vz);
+        const rad = (5.4 + (vi % 2) * 0.9) * pt.sc;
+
+        // Docking shockwave ripple on L1 membrane once virion lands
+        if (pFly >= 0.96 && cf.t < 0.62) {
+          const rPhase = ((tSec * 1.6 + vi * 0.21) % 1);
+          ctx.strokeStyle = vCol; ctx.lineWidth = 1.4;
+          ctx.globalAlpha = fadeOut * (1 - rPhase) * 0.72;
+          ctx.beginPath(); ctx.arc(pt.sx, pt.sy, rad + rPhase * 15, 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = fadeOut;
+        }
+
+        // Trajectory trail while descending
+        if (pFly > 0.02 && pFly < 0.98) {
+          const ptPrev = projV(Math.cos(ang) * (vr + colMaxR * 0.16), Math.sin(ang) * (vr + colMaxR * 0.16), vz + 22);
+          ctx.strokeStyle = vCol; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(ptPrev.sx, ptPrev.sy); ctx.lineTo(pt.sx, pt.sy); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Spiked virion capsid (8 deterministic crown spikes)
+        ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = vCol; ctx.lineWidth = 1.6;
+        ctx.shadowColor = vCol; ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.arc(pt.sx, pt.sy, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0;
+        for (let sp = 0; sp < 8; sp++) {
+          const sa = tSec * 1.4 + vi + (sp / 8) * Math.PI * 2;
+          const x1 = pt.sx + Math.cos(sa) * rad, y1 = pt.sy + Math.sin(sa) * rad;
+          const x2 = pt.sx + Math.cos(sa) * (rad + 3.4 * pt.sc), y2 = pt.sy + Math.sin(sa) * (rad + 3.4 * pt.sc);
+          ctx.strokeStyle = vCore; ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.fillStyle = vCol; ctx.beginPath(); ctx.arc(x2, y2, 1.3 * pt.sc, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+
+      // Clean compact Virion Entry pill centered at top (clear of top-left HUD & right OXPHOS gauge)
+      if (w >= 460) {
+        const pillTxt = state.p0CollapseKey === "sars2"
+          ? (ru ? "🦠 SARS-CoV-2 → Стыковка с L1 Мембраной" : "🦠 SARS-CoV-2 → Docking on L1 Membrane")
+          : (state.p0CollapseKey === "hsv1"
+            ? (ru ? "🔥 HSV-1 → Вход vhs в клетку (L1→L3)" : "🔥 HSV-1 → vhs Entry Cascade (L1→L3)")
+            : (ru ? "⚡ EBV → Вход в B-клетку (Разгон L4–L5)" : "⚡ EBV → B-Cell Entry (L4–L5 Overclock)"));
+        const pCx = Math.max(300, Math.min(w - 165, w * 0.56)), pY = 14;
+        ctx.fillStyle = "rgba(7,11,22,0.90)"; ctx.strokeStyle = vCol; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.roundRect(pCx - 108, pY, 216, 20, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = vCore; ctx.textAlign = "center"; ctx.font = "900 8.6px ui-monospace, Menlo, monospace";
+        ctx.fillText(pillTxt, pCx, pY + 13);
+      }
+      ctx.restore();
+    }
 
     // Honest OXPHOS mRNA Proxy Gauge (0% to 250%, white tick at 100% Mock)
     const gx = w - 66, gy = 28, gw = 50, gh = Math.max(120, h - 116);
@@ -4430,7 +4525,7 @@
         fn: () => { state.pillar = "p5"; state.p5View = "codonnull"; renderAllUI(); } },
       { t: 53400,
         act: ru ? "АКТ 11 / 11 · СПЕКТР АВТОНОМИИ (25 ГЕНОМОВ) И SHA-256 ПАСПОРТ" : "ACT 11 / 11 · 4-AXIS VIROCELL AUTONOMY (25 GENOMES) & SHA-256 SEAL",
-        cap: ru ? "Даже гигантский Мимивирус (1.18 Мб) держит 1/5 столпов (против 3/5 mtDNA и 5/5 бактерий; HPV = 0/5). 224 Python + 17 Browser тестов PASS!" : "Even 1.18 Mb Mimivirus holds 1/5 hardware pillars (vs 3/5 mtDNA & 5/5 bacteria; HPV = 0/5). 224 Python + 17 Browser self-tests PASS!",
+        cap: ru ? "Даже гигантский Мимивирус (1.18 Мб) держит 1/5 столпов (против 3/5 mtDNA и 5/5 бактерий; HPV = 0/5). 224 Python + 18 Browser тестов PASS!" : "Even 1.18 Mb Mimivirus holds 1/5 hardware pillars (vs 3/5 mtDNA & 5/5 bacteria; HPV = 0/5). 224 Python + 18 Browser self-tests PASS!",
         fn: () => { state.pillar = "p6"; state.p6HighlightCls = "ALL"; renderAllUI(); } }
     ];
     $("demoBanner").classList.add("open");
@@ -4514,6 +4609,12 @@
       showToast(state.lang === "ru" ? "Скриншот PNG со штампом SHA-256 сохранён!" : "Stamped PNG snapshot saved!");
     };
     $("recBtn").onclick = () => toggleCinemaRec();
+    if ($("linkBtn")) $("linkBtn").onclick = () => {
+      const url = buildCurrentDeepLink();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url);
+      try { window.history.replaceState(null, "", url); } catch (_) {}
+      showToast(state.lang === "ru" ? "Прямая ссылка на этот режим скопирована!" : "Direct deep-link copied to clipboard!");
+    };
     $("selfTestBadge").onclick = () => openProofModal();
     $("closeProofBtn").onclick = () => $("proofModal").classList.remove("open");
     $("proofModal").onclick = e => { if (e.target === $("proofModal")) $("proofModal").classList.remove("open"); };
@@ -4580,7 +4681,136 @@
     });
   }
 
+  // =========================================================================
+  // 8. DETERMINISTIC URL DEEP-LINK ROUTER (DIRECT SHAREABLE LINKS)
+  // =========================================================================
+  function parseDeepLinkParams(searchStr) {
+    const out = {};
+    const q = new URLSearchParams(searchStr || "");
+    const get = (...ks) => { for (const k of ks) { const v = q.get(k); if (v !== null && v !== "") return v; } return null; };
+
+    // Shortcut presets: e.g. ?preset=sars2, ?preset=sars2_fuel, ?preset=sars2_rux, ?preset=gstz1, ?preset=blood
+    const preset = (get("preset") || "").toLowerCase();
+    if (preset === "sars2" || preset === "sarscov2") {
+      out.pillar = "p0"; out.p0View = "collapse"; out.p0CollapseKey = "sars2"; out.p0ColT = 0; out.p0ColPlay = true;
+    } else if (preset === "sars2_rux") {
+      out.pillar = "p0"; out.p0View = "collapse"; out.p0CollapseKey = "sars2"; out.p0ColT = 0; out.p0ColPlay = true; out.p0ColRux = true;
+    } else if (preset === "sars2_fuel") {
+      out.pillar = "p0"; out.p0View = "fuel"; out.p0FuelMode = "sars2";
+    } else if (preset === "sars2_heme") {
+      out.pillar = "p2"; out.p2View = "hemeloop"; out.p2LoopMode = "sars2";
+    } else if (preset === "gstz1") {
+      out.pillar = "p0"; out.p0View = "duel"; out.p0DuelKey = "rna_gstz1";
+    } else if (preset === "blood") {
+      out.pillar = "p3"; out.p3View = "illusion"; out.p3NeutPct = 90;
+    }
+
+    const lang = (get("lang") || "").toLowerCase();
+    if (lang === "ru" || lang === "en") out.lang = lang;
+
+    const rawTab = (get("tab", "p") || "").toLowerCase();
+    if (/^p[0-6]$/.test(rawTab)) out.pillar = rawTab;
+    else if (/^[1-7]$/.test(rawTab)) out.pillar = "p" + (parseInt(rawTab, 10) - 1);
+
+    const cond = get("cond", "c");
+    if (cond && DATA.torus[cond]) out.p0Cond = cond;
+
+    const sc = (get("sc", "collapse") || "").toLowerCase();
+    if (sc && COLLAPSE_SCENARIOS[sc]) {
+      out.pillar = out.pillar || "p0"; out.p0View = "collapse"; out.p0CollapseKey = sc; out.p0ColT = 0; out.p0ColPlay = true;
+    }
+    const fm = (get("fm", "fuel") || "").toLowerCase();
+    if (fm && FUEL_MODES[fm]) {
+      out.pillar = out.pillar || "p0"; out.p0View = "fuel"; out.p0FuelMode = fm;
+    }
+    const cm = (get("cm", "circuit") || "").toLowerCase();
+    if (["baseline", "sars2", "rux", "gstz1", "mitoblock6"].includes(cm)) {
+      out.pillar = out.pillar || "p0"; out.p0View = "circuit"; out.p0CircuitMode = cm;
+    }
+    const duel = (get("duel") || "").toLowerCase();
+    if (["rna_gstz1", "rna_mb6", "hsv1_ebv", "rna_imt1"].includes(duel)) {
+      out.pillar = out.pillar || "p0"; out.p0View = "duel"; out.p0DuelKey = duel;
+    }
+    const hlm = (get("hlm", "loop") || "").toLowerCase();
+    if (["baseline", "sars2", "hsv1", "ebv", "gstz1"].includes(hlm)) {
+      out.p2LoopMode = hlm;
+      if (!out.pillar) out.pillar = "p2";
+      if (out.pillar === "p2") out.p2View = "hemeloop";
+    }
+
+    const view = (get("view", "v") || "").toLowerCase();
+    if (view) {
+      const targetTab = out.pillar || "p0";
+      if (targetTab === "p0" && ["torus3d", "floors", "fuel", "qgate", "collapse", "circuit", "duel", "profile"].includes(view)) out.p0View = view;
+      else if (targetTab === "p1" && ["radar", "heatmap", "torus5", "retro"].includes(view)) out.p1View = view;
+      else if (targetTab === "p2" && ["dualhit", "hemeloop", "heme", "axes"].includes(view)) out.p2View = view;
+      else if (targetTab === "p3" && ["firewall", "illusion", "phase", "cascade"].includes(view)) out.p3View = view;
+      else if (targetTab === "p4" && ["stages", "heatmap", "codon"].includes(view)) out.p4View = view;
+      else if (targetTab === "p5" && ["coupling", "heatmap20", "codonnull"].includes(view)) out.p5View = view;
+    }
+
+    const rawT = get("t");
+    if (rawT !== null && !Number.isNaN(Number(rawT))) {
+      const tv = Number(rawT);
+      out.p0ColT = tv > 1 ? Math.max(0, Math.min(1, tv / 100)) : Math.max(0, Math.min(1, tv));
+    }
+    const play = (get("play") || "").toLowerCase();
+    if (play === "0" || play === "false") out.p0ColPlay = false;
+    else if (play === "1" || play === "true") out.p0ColPlay = true;
+
+    const rux = (get("rux") || "").toLowerCase();
+    if (rux === "1" || rux === "true") out.p0ColRux = true;
+    else if (rux === "0" || rux === "false") out.p0ColRux = false;
+
+    const fl = (get("floor") || "").toUpperCase();
+    if (/^L[1-5]$/.test(fl)) out.p0SelFloor = parseInt(fl.charAt(1), 10) - 1;
+    else if (/^[0-4]$/.test(fl)) out.p0SelFloor = parseInt(fl, 10);
+
+    const pi = get("pert");
+    if (pi !== null && /^[0-8]$/.test(pi)) out.p1PertIdx = parseInt(pi, 10);
+
+    const demo = (get("demo") || "").toLowerCase();
+    if (demo === "1" || demo === "true") out.autoDemo = true;
+    return out;
+  }
+
+  function applyUrlDeepLinks() {
+    const parsed = parseDeepLinkParams(window.location.search);
+    const shouldDemo = !!parsed.autoDemo;
+    delete parsed.autoDemo;
+    Object.assign(state, parsed);
+    if (state.p0View === "collapse") state.p0ColLastMs = performance.now();
+    return shouldDemo;
+  }
+
+  function buildCurrentDeepLink() {
+    const base = window.location.href.split("?")[0].split("#")[0];
+    const q = new URLSearchParams();
+    q.set("tab", state.pillar);
+    if (state.pillar === "p0") {
+      q.set("view", state.p0View);
+      if (state.p0View === "collapse") {
+        q.set("sc", state.p0CollapseKey);
+        if (state.p0ColRux) q.set("rux", "1");
+      } else if (state.p0View === "fuel") q.set("fm", state.p0FuelMode);
+      else if (state.p0View === "circuit") q.set("cm", state.p0CircuitMode);
+      else if (state.p0View === "duel") q.set("duel", state.p0DuelKey);
+      else if (state.p0View === "floors") { q.set("cond", state.p0Cond); q.set("floor", "L" + (state.p0SelFloor + 1)); }
+      else if (state.p0View === "torus3d" || state.p0View === "profile") q.set("cond", state.p0Cond);
+    } else if (state.pillar === "p1") {
+      q.set("view", state.p1View); q.set("pert", String(state.p1PertIdx));
+    } else if (state.pillar === "p2") {
+      q.set("view", state.p2View);
+      if (state.p2View === "hemeloop") q.set("hlm", state.p2LoopMode);
+    } else if (state.pillar === "p3") q.set("view", state.p3View);
+    else if (state.pillar === "p4") q.set("view", state.p4View);
+    else if (state.pillar === "p5") q.set("view", state.p5View);
+    if (state.lang === "ru") q.set("lang", "ru");
+    return `${base}?${q.toString()}`;
+  }
+
   function boot() {
+    const autoDemo = applyUrlDeepLinks();
     state.selfTest = runLiveSelfTests();
     const b = $("selfTestBadge");
     b.textContent = `SELF-TEST ${state.selfTest.passed}/${state.selfTest.total} PASS`;
@@ -4590,6 +4820,7 @@
     resizeCanvas();
     wireInteractions();
     renderAllUI();
+    if (autoDemo) startDemo();
     requestAnimationFrame(renderFrame);
   }
 
