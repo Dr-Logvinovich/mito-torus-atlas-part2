@@ -1,0 +1,18 @@
+{
+  "atlas_version": "2.1.9",
+  "mode": "only_h20",
+  "zero_rng": true,
+  "zero_nmf": true,
+  "free_parameters": 0,
+  "utc_timestamp": "2026-12-13T19:12:32Z",
+  "runtime_sec": 133.01,
+  "selftests_passed": "268/268",
+  "sha256": {
+    "human_mito_atlas_v219_part_3.py": "db187a01c7a61b73e8f29646a9e52fdc1a082fe16ae3dbfaf6ec4add618d9d67",
+    "human_mito_atlas_h20_aging_results.json": "6e198c5514f47b5a0a062c4730f9e733fe369398e6961dbb8fc2c9fc72aff51e",
+    "HUMAN_MITO_AGING_H20_REPORT.md": "2f035278cd819f222159401a9a6053ceffb2f9f66bb5b58e40c17fb563533356",
+    "fig_H23_human_aging_5floor_torus.png": "980640236b42706fd544968ef3067058abeca83c4edbcc4e7eff4bc384331294",
+    "fig_H24_human_aging_coupling_rupture.png": "a0d94acada4c3190d90c4313a1e549c0e4ed895eeac21d345c6a1e530aaa57ca",
+    "fig_H25_longevity_nmr_vs_mouse_human.png": "22c187ed71753601c4db7eb4bb5074315c42a8e09a31c0df102ef37a0684dbf3"
+  }
+}

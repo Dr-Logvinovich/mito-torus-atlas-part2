@@ -1,0 +1,59 @@
+========================================================================================
+HUMAN MITOCHONDRIAL TORUS ATLAS v2.1.9 (Zero-RNG, Zero-NMF, p = 0, chrM = 25th Chr)
+========================================================================================
+
+[TRACK H0] Executing Mandatory 268/268 Algebraic, PELT, Anchor, Mito-Nuclear Shield, VUS, Viral, Thermal, Drug-Mito, Central Dogma & Aging Self-Tests...
+  [H20-CS] Parsed OpenXML .xlsx GSE98744/GSE98744_NMR_count.xls.gz -> 8 rows
+  [H20-CS] Parsed OLE2-BIFF8 .xls GSE98745/GSE98745_counts.xls.gz -> 8 rows
+  -> ALL 268/268 SELF-TESTS PASSED! (Zero-RNG AST Verified)
+  -> Script SHA-256: db187a01c7a61b73e8f29646...
+  -> Loaded pathogen & virus-free reference vectors from results_human_mito_atlas/human_mito_atlas_v1_results.json
+
+[TRACK H20] Auditing Human Aging, Progeria, Senescence, Alzheimer's & Exercise Wiring-Repair (Z/5Z Torus)...
+  [H20-CS] Parsed OLE2-BIFF8 .xls GSE98744/GSE98744_NMR_count.xls.gz -> 16340 rows
+  [H20-CS] Parsed OLE2-BIFF8 .xls GSE98745/GSE98745_counts.xls.gz -> 23480 rows
+  -> Loaded 9 human aging/rejuvenation GEO cohorts (21 contrasts): ['GSE113957', 'GSE130727', 'GSE164471', 'GSE111016', 'GSE153873', 'GSE125583', 'GSE68719', 'GSE157585', 'GSE97084']
+     GSE113957:Healthy_Old_ge70y_vs_Young_le25y   | NucOX=-0.24 | L4=-0.11 | UROD=-0.15 | STOML2=-0.25 | snap=3/16 dl2=-0.59 | [OXPHOS_Dimmed_L5]
+     GSE113957:Progeria_HGPS_vs_Young_le25y       | NucOX=-0.02 | L4=+0.02 | UROD=+0.02 | STOML2=+0.05 | snap=0/16 dl2=-0.48 | [Homeostatic_Stable]
+     GSE130727:WI38_RS_vs_Prolif                  | NucOX=+0.21 | L4=+0.09 | UROD=+0.28 | STOML2=-0.20 | n<6 | [OXPHOS_Boosted_L5]
+     GSE130727:WI38_DOX_vs_Prolif                 | NucOX=+0.03 | L4=-0.17 | UROD=-0.10 | STOML2=-0.32 | n<6 | [Homeostatic_Stable]
+     GSE130727:WI38_IR_vs_Prolif                  | NucOX=+0.55 | L4=+0.33 | UROD=+0.67 | STOML2=+0.80 | n<6 | [Hypermetabolic_Senescence_SASP]
+     GSE164471:Old_ge65y_vs_Young_le35y           | NucOX=-0.19 | L4=-0.00 | UROD=-0.18 | STOML2=-0.15 | snap=1/16 dl2=-0.08 | [OXPHOS_Dimmed_L5]
+     GSE111016:Muscle_Sarcopenia_vs_HealthyOld    | NucOX=-0.22 | L4=-0.08 | UROD=-0.05 | STOML2=-0.07 | snap=0/16 dl2=-0.01 | [OXPHOS_Dimmed_L5]
+     GSE153873:Brain_HealthyOld_vs_Young          | NucOX=-0.21 | L4=-0.23 | UROD=-0.22 | STOML2=-0.21 | snap=1/16 dl2=+0.20 | [Accelerated_L4_L5_Collapse]
+     GSE153873:Brain_Alzheimers_vs_HealthyOld     | NucOX=-0.29 | L4=-0.22 | UROD=-0.28 | STOML2=-0.31 | snap=0/16 dl2=-0.20 | [Accelerated_L4_L5_Collapse]
+     GSE153873:Brain_Alzheimers_vs_Young          | NucOX=-0.47 | L4=-0.48 | UROD=-0.51 | STOML2=-0.52 | snap=1/16 dl2=-0.01 | [Accelerated_L4_L5_Collapse]
+     GSE125583:Fusiform_Alzheimers_vs_Control     | NucOX=-0.33 | L4=-0.26 | UROD=-0.29 | STOML2=-0.22 | snap=0/16 dl2=+0.24 | [Accelerated_L4_L5_Collapse]
+     GSE68719:BA9_Parkinsons_vs_Control           | NucOX=-0.14 | L4=-0.12 | UROD=-0.03 | STOML2=-0.05 | snap=0/16 dl2=+0.01 | [OXPHOS_Dimmed_L5]
+     GSE157585:Older_PostExercise_Placebo_vs_Pre  | NucOX=+0.04 | L4=-0.03 | UROD=-0.09 | STOML2=-0.06 | snap=0/16 dl2=+0.18 | [Homeostatic_Stable]
+     GSE157585:Older_PostExercise_Metformin_vs_Pre | NucOX=+0.08 | L4=+0.03 | UROD=+0.07 | STOML2=+0.01 | snap=1/16 dl2=-0.01 | [Homeostatic_Stable]
+     GSE97084:Mayo_Baseline_Old_vs_Young          | NucOX=-0.09 | L4=-0.01 | UROD=+0.14 | STOML2=+0.04 | snap=1/16 dl2=-0.08 | [Homeostatic_Stable]
+     GSE97084:Old_HIIT_Post_vs_Pre                | NucOX=+0.17 | L4=+0.02 | UROD=+0.03 | STOML2=-0.12 | snap=0/16 dl2=+0.11 | [OXPHOS_Boosted_L5]
+     GSE97084:Young_HIIT_Post_vs_Pre              | NucOX=+0.10 | L4=+0.05 | UROD=+0.29 | STOML2=-0.02 | snap=4/16 dl2=-0.30 | [Homeostatic_Stable]
+     GSE97084:Old_RT_Post_vs_Pre                  | NucOX=+0.15 | L4=+0.09 | UROD=+0.18 | STOML2=+0.04 | snap=0/16 dl2=+0.22 | [Homeostatic_Stable]
+     GSE97084:Young_RT_Post_vs_Pre                | NucOX=+0.13 | L4=+0.05 | UROD=+0.05 | STOML2=+0.00 | snap=0/16 dl2=+0.22 | [Homeostatic_Stable]
+     GSE97084:Old_CT_Post_vs_Pre                  | NucOX=+0.22 | L4=+0.07 | UROD=+0.04 | STOML2=-0.03 | snap=1/16 dl2=-0.02 | [OXPHOS_Boosted_L5]
+     GSE97084:Young_CT_Post_vs_Pre                | NucOX=+0.34 | L4=+0.09 | UROD=-0.03 | STOML2=+0.07 | snap=1/16 dl2=-0.27 | [OXPHOS_Boosted_L5]
+  -> Comparative 8-Mammal chrM Longevity Panel: 8 species audited (NMR vs Mouse/GuineaPig/Human/Whale)
+     House Mouse (M. musculus)          |   4.0y | GC=36.74% | Tm_ring= 83.1C | Tm_tRNA= 81.7C | G4_H/10k=0.00
+     Brown Rat (R. norvegicus)          |   4.2y | GC=38.57% | Tm_ring= 84.0C | Tm_tRNA= 82.7C | G4_H/10k=0.61
+     Guinea Pig (C. porcellus)          |  12.0y | GC=39.31% | Tm_ring= 84.3C | Tm_tRNA= 84.6C | G4_H/10k=0.00
+     Damaraland Mole-Rat (F. damar.)    |  20.0y | GC=41.23% | Tm_ring= 85.2C | Tm_tRNA= 82.9C | G4_H/10k=1.22
+     Naked Mole-Rat (H. glaber)         |  37.0y | GC=41.24% | Tm_ring= 85.2C | Tm_tRNA= 83.0C | G4_H/10k=1.22
+     Greater Mouse-Eared Bat            |  37.1y | GC=35.33% | Tm_ring= 82.4C | Tm_tRNA= 82.5C | G4_H/10k=0.00
+     Human rCRS (H. sapiens)            | 122.5y | GC=44.36% | Tm_ring= 86.6C | Tm_tRNA= 84.3C | G4_H/10k=3.02
+     Bowhead Whale (B. mysticetus)      | 211.0y | GC=41.31% | Tm_ring= 85.2C | Tm_tRNA= 82.6C | G4_H/10k=0.61
+  -> Cross-Species Rodent Aging RNA-seq: 3 cohorts (7 contrasts): ['GSE98744', 'GSE98745', 'GSE132040']
+     GSE98744:NMR_Old_vs_Young                    | NucOX=-0.37 | L4=-0.05 | UROD=+0.32 | STOML2=-0.19 | [OXPHOS_Dimmed_L5]
+     GSE98745:Rat_Old_vs_Young                    | NucOX=-0.12 | L4=-0.04 | UROD=+0.00 | STOML2=-0.06 | [Homeostatic_Stable]
+     GSE132040:Mouse_Brain_Old_ge21m_vs_Young_3_6m | NucOX=-0.08 | L4=-0.03 | UROD=-0.07 | STOML2=-0.07 | [Homeostatic_Stable]
+     GSE132040:Mouse_Limb_Muscle_Old_ge21m_vs_Young_3_6m | NucOX=-0.16 | L4=-0.10 | UROD=-0.17 | STOML2=-0.07 | [OXPHOS_Dimmed_L5]
+     GSE132040:Mouse_Skin_Old_ge21m_vs_Young_3_6m | NucOX=+0.77 | L4=+0.73 | UROD=+0.78 | STOML2=+0.74 | [Bulk_Composition_Shift_Artifact]
+     GSE132040:Mouse_Liver_Old_ge21m_vs_Young_3_6m | NucOX=-0.05 | L4=-0.08 | UROD=-0.13 | STOML2=-0.13 | [Homeostatic_Stable]
+     GSE132040:Mouse_Heart_Old_ge21m_vs_Young_3_6m | NucOX=-0.23 | L4=-0.21 | UROD=-0.30 | STOML2=-0.23 | [Accelerated_L4_L5_Collapse]
+  -> Saved results_human_mito_aging_h20/figures/fig_H23_human_aging_5floor_torus.png
+  -> Saved results_human_mito_aging_h20/figures/fig_H24_human_aging_coupling_rupture.png
+  -> Saved results_human_mito_aging_h20/figures/fig_H25_longevity_nmr_vs_mouse_human.png
+
+[DONE H20] Completed in 133.01 s. Receipt sealed: results_human_mito_aging_h20/human_mito_aging_h20_receipt.json
+========================================================================================
